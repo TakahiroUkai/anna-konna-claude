@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>やることの山から、今日の予定を組む | あんなことこんなことClaude</title>
+<meta name="description" content="頭の中のやることを、時間・優先度・使える時間と一緒に貼り、今日の予定表にしてもらいます。入りきらない分は「あとに回す」と分けて出してもらうのがコツです。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/daily-plan-from-todo.html">
+<meta property="og:title" content="やることの山から、今日の予定を組む | あんなことこんなことClaude">
+<meta property="og:description" content="頭の中のやることを、時間・優先度・使える時間と一緒に貼り、今日の予定表にしてもらいます。入りきらない分は「あとに回す」と分けて出してもらうのがコツです。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/daily-plan-from-todo.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "やることの山から、今日の予定を組む", "description": "頭の中のやることを、時間・優先度・使える時間と一緒に貼り、今日の予定表にしてもらいます。入りきらない分は「あとに回す」と分けて出してもらうのがコツです。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/daily-plan-from-todo.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-29">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>やることの山から、今日の予定を組む</h1>
+    <p class="summary">頭の中のやることを、時間・優先度・使える時間と一緒に貼り、今日の予定表にしてもらいます。入りきらない分は「あとに回す」と分けて出してもらうのがコツです。</p>
+    <p class="stamp">2026-11-29 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約15分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-organize.html">整理する</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>「今日やること(3〜5件)」「あとに回すこと」「やらないと決めたこと」を、時刻つきで並べた1日の予定表</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論から書きます。やることを並べただけの一覧は、そのままでは予定になりません。「使える時間」と「いちばん大事な1件」を一緒に渡すと、Claudeが1日に入る分だけを選び、入らない分は「あとに回す」に分けてくれます。</p><p>「やることが15個あって、朝から何も手につかない」という同僚に、この手順を渡せます。</p><section id="s1"><h2>ねらい</h2><ul><li>頭の中にあるやることを、そのまま貼って、今日の予定表にします。</li><li>1日に入らない分を、はっきり「あとに回す」に分けます。</li><li>公式のガイドにある「指示は具体的に書く」「背景を伝える」「出力の形を指定する」を、予定づくりで試します。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>やることの一覧(箇条書きでなくてかまいません)。</li><li>今日使える時間(例: 9時〜18時、昼休み1時間)。</li><li>15分ほどの時間。</li><li>Claudeのチャット(基本の使い方だけで試せます)。画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 予定を組む流れ</figcaption><ol class="flow"><li><strong>やることを書き出す</strong><span>順番も量も気にせず、思いつくまま</span></li><li><strong>条件を足す</strong><span>使える時間と、いちばん大事な1件</span></li><li><strong>予定表を出してもらう</strong><span>今日・あとに回す・やらないの3つに分ける</span></li><li><strong>自分で直す</strong><span>無理がないか、時刻を見て調整する</span></li></ol></figure><ol><li><strong>やることを、そのまま書き出します。</strong> 「見積もりを送る」「歯医者の予約」など、短くてかまいません。</li><li><strong>条件を足します。</strong> 使える時間、会議などの動かせない予定、今日いちばん終わらせたい1件を書きます。かかる時間が分かるものは「30分」のように添えます。分からないものは、Claudeに見積もってもらいます。</li><li><strong>下の<a class="term" href="../glossary/#term-prompt">プロンプト</a>で、予定表を出してもらいます。</strong></li><li><strong>時刻を見て、自分で直します。</strong> 昼休みや移動の時間が抜けていないかを確かめます。</li><li><strong>終わらなかった分は、明日の一覧の先頭に足します。</strong> 同じ会話に続きを書くと、続きから相談できます。</li></ol><figure class="fig fig-compare"><figcaption>図: 頼み方の違い</figcaption><table><thead><tr><th scope="col"></th><th scope="col">頼み方</th><th scope="col">返ってきやすいもの</th></tr></thead><tbody><tr><td>一覧だけ貼る</td><td>「予定を立てて」</td><td>全部を並べた、入りきらない予定</td></tr><tr><td>条件つきで頼む</td><td>時間・動かせない予定・大事な1件を添える</td><td>1日に入る分だけの予定と、あとに回す分</td></tr></tbody></table></figure></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>今日の予定表を作ってもらう</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>今日の予定表を作ってください。
+使える時間: 9:00〜18:00(12:00〜13:00は昼休み)
+動かせない予定: 14:00〜15:00 定例会議
+今日いちばん終わらせたい1件: 見積書を送る
+やることの一覧:
+・見積書を送る(40分くらい)
+・取引先Aへ返信(15分)
+・来週の資料づくり(2時間くらい)
+・経費の入力(30分)
+・歯医者の予約(5分)
+・本を読む(かかる時間は分からない)
+条件: 1日に入る分だけを時刻つきで並べ、入らない分は「あとに回す」に分けてください。かかる時間が分からないものは、見積もった時間と理由を書いてください。最後に、「やらないと決めてよいもの」があれば、理由つきで1つ提案してください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>この記事を書いた環境では、読者のClaudeの画面でプロンプトを動かせませんでした。作り話の出力を載せないため、出力は載せません。</p><p>自分で試すときの確かめ方です。</p><ul><li>並んだ予定の時間を足して、使える時間に収まっているかを見ます。</li><li>「動かせない予定」と重なっていないかを見ます。</li><li>「いちばん終わらせたい1件」が、午前など早い時間に入っているかを見ます。</li><li>「あとに回す」に入ったものを見て、本当にあとでよいかを自分で決めます。</li></ul></section><section id="s6"><h2>使いどころと失敗例</h2><p>向く場面は、やることが多くて、どれから手をつけるか迷うときです。予定が頭の中だけにあるときにも向きます。</p><p>向かない場面は、他の人との調整が多い予定です。相手の都合はClaudeには分からないため、あくまで自分の作業の並べ替えに使います。</p><p>よくある失敗と、その直し方です。</p><ul><li><strong>使える時間を書かない。</strong> 1日に入らない量が並びます。時間と昼休みを書きます。</li><li><strong>かかる時間を、Claudeの見積もりのまま信じる。</strong> 自分の経験より短いことがあります。いつもかかる時間で、直します。</li><li><strong>「あとに回す」を、見ないままにする。</strong> 期限のあるものが入っていないかを、必ず見ます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>予定が多すぎるとき</strong>: 「3件までに絞って」と、数を指定して頼み直します。</li><li><strong>時刻がずれているとき</strong>: 「昼休みは12:00〜13:00で、予定に入れない」と、足りなかった条件を書いて頼み直します。</li><li><strong>やることの一覧が長いとき</strong>: 先に「期限があるもの」だけを貼って、予定を組み、あとから残りを足します。</li><li><strong>個人情報を含むとき</strong>: 取引先の名前など、貼りたくない情報は、「取引先A」のように置き換えて貼ります。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="beginner" data-purpose="organize" data-features="chat" data-text="「質問してから答えて」と頼んで、条件を詰める 答えを頼む前に、「先にあなたから質問して」と頼む方法です。決まっていないことをclaudeに聞き出してもらい、条件が固まってから答えてもらいます。 整理する 基本のチャット"><a class="card-title" href="../tips/ask-claude-to-ask-you.html">「質問してから答えて」と頼んで、条件を詰める</a><p class="card-sum">答えを頼む前に、「先にあなたから質問して」と頼む方法です。決まっていないことをClaudeに聞き出してもらい、条件が固まってから答えてもらいます。</p><p class="chips"><span class="chip lv-beginner">初心者向け</span><span class="chip">約10分</span><span class="chip">整理する</span><span class="chip chip-f">基本のチャット</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener" target="_blank">Anthropic公式ドキュメント「Prompting best practices」(指示は明確で具体的に書くこと、背景や目的を伝えること、出力の形を指定すること、してはいけないことより、すべきことを書くことを確認。ページ上の日付は書かれていなかった。2026年11月29日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/daily-plan-from-todo.html" data-title="やることの山から、今日の予定を組む | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdaily-plan-from-todo.html&amp;text=%E3%82%84%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AE%E5%B1%B1%E3%81%8B%E3%82%89%E3%80%81%E4%BB%8A%E6%97%A5%E3%81%AE%E4%BA%88%E5%AE%9A%E3%82%92%E7%B5%84%E3%82%80%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdaily-plan-from-todo.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdaily-plan-from-todo.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdaily-plan-from-todo.html&amp;title=%E3%82%84%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AE%E5%B1%B1%E3%81%8B%E3%82%89%E3%80%81%E4%BB%8A%E6%97%A5%E3%81%AE%E4%BA%88%E5%AE%9A%E3%82%92%E7%B5%84%E3%82%80%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
