@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>Claude Codeで、動画に映った車のナンバーにモザイクをかける | あんなことこんなことClaude</title>
+<meta name="description" content="スマホで撮った短い動画を Claude Code に渡し、映り込んだ車のナンバーにモザイクをかけてもらう方法です。先に「隠すべき所」を洗い出してもらい、カメラの動きに合わせて全コマを処理し、拡大したコマで読めないことを確かめるまでを1セットにしています。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/video-mosaic-license-plate.html">
+<meta property="og:title" content="Claude Codeで、動画に映った車のナンバーにモザイクをかける | あんなことこんなことClaude">
+<meta property="og:description" content="スマホで撮った短い動画を Claude Code に渡し、映り込んだ車のナンバーにモザイクをかけてもらう方法です。先に「隠すべき所」を洗い出してもらい、カメラの動きに合わせて全コマを処理し、拡大したコマで読めないことを確かめるまでを1セットにしています。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/video-mosaic-license-plate.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで、動画に映った車のナンバーにモザイクをかける", "description": "スマホで撮った短い動画を Claude Code に渡し、映り込んだ車のナンバーにモザイクをかけてもらう方法です。先に「隠すべき所」を洗い出してもらい、カメラの動きに合わせて全コマを処理し、拡大したコマで読めないことを確かめるまでを1セットにしています。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/video-mosaic-license-plate.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-29">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>Claude Codeで、動画に映った車のナンバーにモザイクをかける</h1>
+    <p class="summary">スマホで撮った短い動画を Claude Code に渡し、映り込んだ車のナンバーにモザイクをかけてもらう方法です。先に「隠すべき所」を洗い出してもらい、カメラの動きに合わせて全コマを処理し、拡大したコマで読めないことを確かめるまでを1セットにしています。</p>
+    <p class="stamp">2026-11-29 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約30分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-build.html">作る</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-claude-code.html">Claude Code</a>、<a href="../tags/feature-files.html">ファイルの読み込み</a></td></tr><tr><th scope="row">作れるもの</th><td>車のナンバーなど、場所や持ち主が分かる部分にモザイクをかけた動画と、確認したコマの報告</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>スマホで撮った動画を、そのまま人に送ったり、SNSに載せたりする前に、一度立ち止まりたい所があります。<strong>後ろに映り込んだ車のナンバーです。</strong> ナンバーと街並みが合わさると、撮った場所の見当がつくことがあります。</p><p>この記事では、<a class="term" href="../glossary/#term-claude-code">Claude Code</a>(コードを書く、動かす作業をClaudeに任せる道具)に動画を渡し、ナンバーにモザイクをかけてもらいます。実際に、3秒ほどの縦長の動画で試しました。Claudeは、頼む前に「ナンバーが映っています」と指摘し、カメラの動きに合わせて全コマのナンバーを隠しました。</p><section id="s1"><h2>ねらい</h2><ul><li>動画の中で、場所や持ち主が分かりそうな所を、Claudeに洗い出してもらいます。</li><li>カメラが動いても、隠す位置がずれないように、全コマで追いかけてモザイクをかけてもらいます。</li><li>拡大したコマを見て、数字が読めないことを自分でも確かめられるようにします。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>Claude Codeを使える状態。公式の説明では、<a class="term" href="../glossary/#term-terminal">ターミナル</a>、デスクトップアプリ、Web、<a class="term" href="../glossary/#term-ide">IDE</a>(VS Codeなど)で使えます。デスクトップアプリは有料プランが必要と書かれています。</li><li>加工したい動画。この記事では、スマホで撮った3秒ほどの縦長の動画(1080×1920)を使いました。<strong>元の動画は、別の場所にコピーを残しておきます。</strong></li><li>作業用のフォルダ。動画を1本だけ入れておくと、Claudeが取り違えません。</li><li>動画を扱うツール(<a class="term" href="../glossary/#term-ffmpeg">ffmpeg</a> など)。Claudeは動画を、静止画のコマに分けて見ます。試した環境では、最初から入っていました。入っていないときは、Claudeに入れてもらえます。入れる前に、何を入れるのかを確かめてから許可します。</li></ul><aside class="note"><figcaption>ふつうのチャットに動画を添付できる?</figcaption><p>公式のヘルプで、チャットに添付できるファイルとして挙げられているのは、文書と画像です。動画は挙げられていませんでした。チャットの「コード実行とファイル作成」でも、扱える入力に動画は挙げられておらず、1ファイルは30MBまでと書かれています。そのため、この記事では、手元やクラウドでコマンドを動かせる Claude Code を使います。</p></aside></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 動画が、ナンバーを隠した動画になるまで</figcaption><ol class="flow"><li><strong>渡す</strong><span>作業用フォルダに動画を置き、Claude Codeで開く</span></li><li><strong>洗い出す</strong><span>何が映っていて、どこを隠すべきかを先に挙げてもらう</span></li><li><strong>決める</strong><span>隠す所を自分で決めて伝える(人の顔、表札、番地なども)</span></li><li><strong>加工する</strong><span>カメラの動きに合わせて、全コマでモザイクをかけてもらう</span></li><li><strong>確かめる</strong><span>途中のコマを拡大して、読めないことを確かめてもらう</span></li><li><strong>書き出す</strong><span>スマホで再生できる形式で、別の名前で保存してもらう</span></li></ol></figure><p>ポイントは、いきなり「モザイクをかけて」と頼まないことです。先に、映っているものと、隠したほうがよい所を挙げてもらいます。自分では気づかなかった映り込みが見つかることがあります。</p></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>1. まず、隠したほうがよい所を洗い出してもらう</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>このフォルダにある動画を、人に見せる前に確認したいです。
+まだ加工はしないでください。
+
+1. 動画を何コマか取り出して、何が映っているかを短く説明してください。
+2. 場所や持ち主が分かりそうなもの(車のナンバー、表札、番地、店の看板、学校名など)が映っていたら、何秒ごろの、画面のどのあたりかを書いてください。
+3. 人の顔がはっきり映っているかも教えてください。
+4. 最後に、隠したほうがよい所の一覧を出してください。</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>2. 決めた所にモザイクをかけてもらう</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>一覧のうち、車のナンバーにモザイクをかけてください。
+
+条件:
+- 全コマで処理してください。カメラが動いても、ナンバーからずれないように追いかけてください。
+- モザイクは、数字が読めない粗さにしてください。ナンバーより少し大きめの範囲にかけてください。
+- 途中の20コマほどを拡大して、数字が読めないことを確かめてください。読めるコマがあれば直してください。
+- 縦横のサイズと音声は元のままにしてください。
+- スマホで再生できる形式(H.264のmp4)で、元の名前に「_mosaic」を付けて保存してください。元の動画は上書きしないでください。
+- 終わったら、どこを隠したか、隠さなかったものとその理由、気になる点を報告してください。</code></pre></div></figure><figure class="fig fig-compare"><figcaption>図: いきなり頼んだときと、先に洗い出したとき</figcaption><table><thead><tr><th scope="col">いきなり「モザイクをかけて」と頼んだとき</th><th scope="col">先に洗い出してもらったとき</th></tr></thead><tbody><tr><td>自分が気づいた所しか隠せない</td><td>気づかなかった映り込みも候補に挙がる</td></tr><tr><td>どこまで隠すかの判断が、あいまいになる</td><td>隠す所を、一覧から自分で決められる</td></tr><tr><td>仕上がりを自分で1コマずつ見ることになる</td><td>拡大して確かめたコマの報告を読んでから見られる</td></tr></tbody></table></figure></section><section id="s5"><h2>実際の出力例</h2><p>上の2つの<a class="term" href="../glossary/#term-prompt">プロンプト</a>に近い頼み方で、スマホの3秒の動画を加工してもらったときの報告です(人物の呼び方だけ伏せています)。動画そのものは、人が映っているため載せていません。</p><figure class="fig fig-output"><figcaption>Claudeの報告(モザイクをかけたあと)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>ナンバープレートにモザイクをかけた動画ができました。
+
+- 奥の銀色の車のナンバーを、カメラの動きに合わせて全フレームで追いかけてモザイクをかけています。途中の約20コマを拡大して、数字が読めないことを確認しました。
+- 番地や表札など、場所がわかりそうなものは映っていなかったので、ほかはそのままです。人物も後ろ姿なので加工していません。
+- 元の音声は残しています。縦1080×1920のままで、どのスマホでも再生できる形式(H.264)にしました。
+
+最後の数コマで、人物の頭がナンバーの近くを通るので、頭の端に少しモザイクがかかって見えるかもしれません。気になったら言ってください。</code></pre></div></figure><p>報告の最後のように、<strong>うまくいかなかったかもしれない所も書いてもらう</strong>と、どこを自分の目で見ればよいかが分かります。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 数秒〜数十秒の動画で、隠したい物が少なく、はっきり映っているとき。家族の動画を親せきに送る前、ブログやSNSに載せる前など。</li><li><strong>向かない場面</strong>: 長い動画、人や車がたくさん横切る動画。コマ数が増えるほど、追いかけ損ねるコマが出やすくなります。数秒ずつに分けて頼みます。</li><li><strong>失敗例1: 一部のコマで、モザイクがずれる</strong>。速く動くときや、物の陰に入るときに起きやすいです。「ずれているコマの秒数を挙げて、そこだけ直して」と頼みます。</li><li><strong>失敗例2: 関係ない所までモザイクがかかる</strong>。隠す物の前を人が横切ると、その人にもかかることがあります。気になるときは、範囲を少し狭くするか、そのコマだけ手で直してもらいます。</li><li><strong>失敗例3: 元の動画を上書きしてしまう</strong>。プロンプトで「別の名前で保存」「上書きしない」と必ず書きます。念のため、元の動画はコピーを取っておきます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>動画が読めないと言われたとき</strong>: 動画を扱うツール(ffmpeg など)が無いことが多いです。入れてよいかを聞かれたら、内容を読んでから許可します。</li><li><strong>数字がまだ読めるとき</strong>: 「モザイクをもっと粗くして」「範囲を一回り大きくして」と頼みます。最後は、自分でスマホの画面で拡大して確かめます。</li><li><strong>向きやサイズが変わってしまったとき</strong>: 「縦横のサイズと向きは元のまま」と条件に足して、もう一度書き出してもらいます。</li><li><strong>スマホで再生できないとき</strong>: 「<a class="term" href="../glossary/#term-h264">H.264</a>のmp4で、音声はAACにして書き出して」と頼みます。</li><li><strong>どこまで隠すか迷うとき</strong>: Claudeの洗い出しは、見落としが無いとは限りません。人に見せる前の最後の確認は、自分で行います。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="build" data-features="claude-code" data-text="claude codeで、小さなスクリプトを作る claude codeに、小さなスクリプトを作らせる手順です。先に計画だけを出させ、テストで合否を確かめ、実行結果を見せてもらいます。ファイルを変える許可の出し方と、元に戻す方法まで書きました。 作る claude code"><a class="card-title" href="../tips/claude-code-first-script.html">Claude Codeで、小さなスクリプトを作る</a><p class="card-sum">Claude Codeに、小さなスクリプトを作らせる手順です。先に計画だけを出させ、テストで合否を確かめ、実行結果を見せてもらいます。ファイルを変える許可の出し方と、元に戻す方法まで書きました。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">作る</span><span class="chip chip-f">Claude Code</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" rel="noopener" target="_blank">Claude ヘルプセンター「Upload files to Claude」(チャットに添付できるファイルの種類に、動画が挙げられていないことの確認。2026年11月29日に確認)</a></li><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener" target="_blank">Claude ヘルプセンター「Create and edit files with Claude」(チャットでのコード実行とファイル作成の設定、1ファイル30MBの上限、扱える入力に動画が挙げられていないことの確認。2026年11月29日に確認)</a></li><li><a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Claude Code Docs「Claude Code overview」(ファイルの編集やコマンドの実行ができること、使える場所(ターミナル、デスクトップアプリ、Web、IDE)の確認。2026年11月29日に確認)</a></li><li><a href="https://code.claude.com/docs/en/common-workflows" rel="noopener" target="_blank">Claude Code Docs「Common workflows」(画像をドラッグ、貼り付け、ファイルの場所の指定で渡せることの確認。2026年11月29日に確認)</a></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/video-mosaic-license-plate.html" data-title="Claude Codeで、動画に映った車のナンバーにモザイクをかける | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fvideo-mosaic-license-plate.html&amp;text=Claude%20Code%E3%81%A7%E3%80%81%E5%8B%95%E7%94%BB%E3%81%AB%E6%98%A0%E3%81%A3%E3%81%9F%E8%BB%8A%E3%81%AE%E3%83%8A%E3%83%B3%E3%83%90%E3%83%BC%E3%81%AB%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%82%92%E3%81%8B%E3%81%91%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fvideo-mosaic-license-plate.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fvideo-mosaic-license-plate.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fvideo-mosaic-license-plate.html&amp;title=Claude%20Code%E3%81%A7%E3%80%81%E5%8B%95%E7%94%BB%E3%81%AB%E6%98%A0%E3%81%A3%E3%81%9F%E8%BB%8A%E3%81%AE%E3%83%8A%E3%83%B3%E3%83%90%E3%83%BC%E3%81%AB%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%82%92%E3%81%8B%E3%81%91%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>

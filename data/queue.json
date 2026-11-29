@@ -752,5 +752,15 @@
     "features": [
       "claude-code"
     ]
+  },
+  {
+    "slug": "video-mosaic-license-plate",
+    "title": "Claude Codeで、動画に映った車のナンバーにモザイクをかける",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "claude-code",
+      "files"
+    ]
   }
 ]
