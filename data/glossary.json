@@ -1041,5 +1041,15 @@
   "link": [
    "H.264"
   ]
+ },
+ {
+  "id": "monthly-recap",
+  "term": "Monthly recap(月次リキャップ)",
+  "reading": "まんすりーりきゃっぷ",
+  "category": "Claudeの機能",
+  "explain": "設定の「Reflect」で見られる、1か月のClaudeの使い方のふりかえりです。話題の内訳や、曜日・時間帯などが見られます。",
+  "link": [
+   "Monthly recap"
+  ]
  }
 ]
