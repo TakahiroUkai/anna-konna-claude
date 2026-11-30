@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>会議の前に、聞かれそうな質問を出しておく | あんなことこんなことClaude</title>
+<meta name="description" content="発表や打ち合わせの前に、聞かれそうな質問をClaudeに出してもらい、答えの下書きまで作る方法です。聞く人の立場ごとに分け、答えに自信がない質問は「資料で確かめる」と書き出して、準備の抜けを見つけます。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/meeting-prep-questions.html">
+<meta property="og:title" content="会議の前に、聞かれそうな質問を出しておく | あんなことこんなことClaude">
+<meta property="og:description" content="発表や打ち合わせの前に、聞かれそうな質問をClaudeに出してもらい、答えの下書きまで作る方法です。聞く人の立場ごとに分け、答えに自信がない質問は「資料で確かめる」と書き出して、準備の抜けを見つけます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/meeting-prep-questions.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "会議の前に、聞かれそうな質問を出しておく", "description": "発表や打ち合わせの前に、聞かれそうな質問をClaudeに出してもらい、答えの下書きまで作る方法です。聞く人の立場ごとに分け、答えに自信がない質問は「資料で確かめる」と書き出して、準備の抜けを見つけます。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/meeting-prep-questions.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-01">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>会議の前に、聞かれそうな質問を出しておく</h1>
+    <p class="summary">発表や打ち合わせの前に、聞かれそうな質問をClaudeに出してもらい、答えの下書きまで作る方法です。聞く人の立場ごとに分け、答えに自信がない質問は「資料で確かめる」と書き出して、準備の抜けを見つけます。</p>
+    <p class="stamp">2026-12-01 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約15分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-write.html">書く</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>「聞く人」ごとに分けた、想定質問の一覧と、各質問の答えの下書き、答えの根拠になる資料の場所</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論から書きます。「聞かれそうな質問」は、聞く人の立場ごとに分けて出してもらいます。そして、答えを書けない質問に印を付けます。印の付いた質問が、本番の前に直す場所です。</p><p>「発表の前の晩に、何を聞かれるか不安になる」。そんな同僚や後輩に、そのまま見せられる方法です。基本のチャットだけで試せます。</p><section id="s1"><h2>ねらい</h2><ul><li>聞く人の立場(上司、他部署、お客さん、新人など)ごとに、想定質問を出します。</li><li>各質問に、答えの下書きと、根拠になる資料の場所を付けます。</li><li>答えに自信がない質問を見つけて、本番の前に埋めます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>発表や打ち合わせの内容。資料の要点を、貼れる文章にしたもの。</li><li>聞く人の顔ぶれと、会議の目的(例: 来期の予算の承認をもらう)。</li><li>持ち時間と、質問の時間の長さ。</li><li>個人情報や、社外に出せない数字は、伏せ字にしてから貼ります。</li><li>公式の文書「Prompting best practices」には、依頼の背景や目的を添えると、Claudeが狙いをつかんで、的を絞った答えを返しやすい、と書かれています。また、例を添えること、順序が大事なときは番号つきで書くことも勧められています。このページの<a class="term" href="../glossary/#term-prompt">プロンプト</a>は、その考え方に沿っています。画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 想定質問から、準備の抜けを見つけるまで</figcaption><ol class="flow"><li><strong>要点を貼る</strong><span>会議の目的と、顔ぶれを添えて貼る</span></li><li><strong>立場別に出してもらう</strong><span>聞く人の立場ごとに、質問を3つずつ出してもらう</span></li><li><strong>答えの下書きを付ける</strong><span>各質問に、答えと、根拠の資料の場所を付けてもらう</span></li><li><strong>自信のない印を見る</strong><span>「資料で確かめる」の質問を数える</span></li><li><strong>本番の前に埋める</strong><span>印の付いた質問を、資料で確かめて直す</span></li></ol></figure><figure class="fig fig-compare"><figcaption>図: 質問を、立場別に分けた場合</figcaption><table><thead><tr><th scope="col">聞く人</th><th scope="col">聞かれやすいこと</th></tr></thead><tbody><tr><td>上司・決める人</td><td>お金、期限、リスク、やらなかった場合</td></tr><tr><td>他部署</td><td>自分たちの作業が増えるか、影響の範囲</td></tr><tr><td>お客さん</td><td>自分の得、導入の手間、困ったときの連絡先</td></tr><tr><td>新人・詳しくない人</td><td>言葉の意味、前提、なぜ今やるのか</td></tr></tbody></table></figure><p>上の表は、考え方の目安です。実際の顔ぶれに合わせて、入れ替えてください。</p></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>想定質問と、答えの下書きを出してもらう</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた4か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>来週、次の会議で発表します。聞かれそうな質問を出して、準備を手伝ってください。
+
+会議の目的: <mark class="ph">(例: 来期の備品の予算を、30万円で承認してもらう)</mark>
+聞く人: <mark class="ph">(例: 部長、経理の担当、現場のリーダー2人)</mark>
+持ち時間: <mark class="ph">(例: 発表10分、質問5分)</mark>
+発表の要点: <mark class="ph">(ここに、要点を貼る。個人情報は伏せ字にする)</mark>
+
+条件:
+1. 聞く人の立場ごとに、聞かれそうな質問を3つずつ出してください。
+2. 各質問に、「答えの下書き(2文以内)」と、「根拠になる資料の場所(私が貼った要点のどこか)」を付けてください。
+3. 要点に書かれていないことは、推測で答えず、「資料で確かめる」と書いてください。
+4. 最後に、いちばん答えにくい質問を3つ選び、理由を1行ずつ書いてください。</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>答えを短く言い直す練習をする</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた2か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>次の質問に対する、私の答えの下書きです。
+質問: <mark class="ph">(ここに、質問を貼る)</mark>
+私の答え: <mark class="ph">(ここに、自分の答えを貼る)</mark>
+この答えを、30秒で話せる長さ(120字以内)に直してください。数字は、私が書いたものだけを使ってください。そのうえで、聞いた人が次に聞きそうな質問を1つ挙げてください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時には、実際の会議の資料でClaudeを動かして確かめていません。そのため、出力の例は載せません。次のように確かめてください。</p><ul><li>過去に発表した資料の要点(個人情報を伏せたもの)で、上のプロンプトを動かします。</li><li>出てきた質問のうち、実際に聞かれたものがあったかを数えます。</li><li>「根拠の場所」に書かれた箇所が、貼った要点に本当にあるか、1つずつ探して確かめます。</li></ul></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 初めての相手への発表。予算や日程を決める会議。上司に説明する前の予行。</li><li><strong>向かない場面</strong>: 会議の目的が決まっていないとき。聞く人の顔ぶれが分からないときは、質問が一般的になります。目的と顔ぶれを先に決めます。</li><li><strong>失敗例1: 質問が、当たり障りのないものばかり</strong>。「立場」と「会議の目的」を具体的に書き直します。「いちばん答えにくい質問を出して」と頼むのも有効です。</li><li><strong>失敗例2: 答えの下書きに、貼っていない数字がある</strong>。条件の3を守っていないときです。その数字は使わず、「貼った要点にある数字だけで、答えを書き直して」と頼みます。</li><li><strong>失敗例3: 下書きを、そのまま読み上げてしまう</strong>。下書きは目印です。自分の言葉で言い直す練習は、2つ目のプロンプトを使います。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>質問が多すぎるとき</strong>: 「立場ごとに3つ」を「全体で5つ」に変え、「いちばん答えにくい順」に並べてもらいます。</li><li><strong>答えが長いとき</strong>: 「各答えは2文以内、1文は60字以内」と、数字で条件を足します。</li><li><strong>専門的な質問が出ないとき</strong>: 聞く人の専門(例: 経理なら、税込か税抜か)を、条件に書き足します。</li><li><strong>「資料で確かめる」が多すぎるとき</strong>: 要点の書き方が足りない可能性があります。数字、期限、担当を、要点に足してから、もう一度頼みます。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="beginner" data-purpose="organize" data-features="chat files" data-text="メモから、やることリストを取り出す 打ち合わせのメモや議事録を貼る(またはファイルで渡す)と、「誰が・何を・いつまでに」を表にして取り出してもらう方法です。メモに書かれていない担当や期限は、空欄のまま残してもらいます。 整理する 基本のチャット ファイルの読み込み"><a class="card-title" href="../tips/meeting-notes-to-actions.html">メモから、やることリストを取り出す</a><p class="card-sum">打ち合わせのメモや議事録を貼る(またはファイルで渡す)と、「誰が・何を・いつまでに」を表にして取り出してもらう方法です。メモに書かれていない担当や期限は、空欄のまま残してもらいます。</p><p class="chips"><span class="chip lv-beginner">初心者向け</span><span class="chip">約10分</span><span class="chip">整理する</span><span class="chip chip-f">基本のチャット</span><span class="chip chip-f">ファイルの読み込み</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct" rel="noopener" target="_blank">Claude Platform Docs「Prompting best practices」(背景や目的を伝えると回答が絞られること、例を添える助言、順序が大事なときは番号つきで書く助言の確認。2026年12月1日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/meeting-prep-questions.html" data-title="会議の前に、聞かれそうな質問を出しておく | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmeeting-prep-questions.html&amp;text=%E4%BC%9A%E8%AD%B0%E3%81%AE%E5%89%8D%E3%81%AB%E3%80%81%E8%81%9E%E3%81%8B%E3%82%8C%E3%81%9D%E3%81%86%E3%81%AA%E8%B3%AA%E5%95%8F%E3%82%92%E5%87%BA%E3%81%97%E3%81%A6%E3%81%8A%E3%81%8F%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmeeting-prep-questions.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmeeting-prep-questions.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmeeting-prep-questions.html&amp;title=%E4%BC%9A%E8%AD%B0%E3%81%AE%E5%89%8D%E3%81%AB%E3%80%81%E8%81%9E%E3%81%8B%E3%82%8C%E3%81%9D%E3%81%86%E3%81%AA%E8%B3%AA%E5%95%8F%E3%82%92%E5%87%BA%E3%81%97%E3%81%A6%E3%81%8A%E3%81%8F%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
