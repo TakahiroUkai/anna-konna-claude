@@ -4,7 +4,7 @@ date: 2026-11-24
 summary: 2026年11月24日、Claudeの公式ページで、Artifactを自分のパソコンのアプリとして入れられる「Install as app」が案内されました。MacとWindows向けのベータで、すべてのプランに順に配信されると書かれています。権限は3段階で、オンラインでサインインしている必要があります。
 features: artifacts
 added: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 next: artifact-share-check
 sources:
 - Claude公式「Turn artifacts into Mac and Windows apps」(2026年11月24日付。Mac・Windows向けのベータで、すべてのプランに順に配信されること、権限の3段階、オンラインとサインインが必要なこと、使用量の上限に数えられること、TeamとEnterpriseの初期設定、入れられないArtifactの種類を確認。2026年11月26日に確認) | https://claude.com/resources/articles/install-as-app
@@ -58,4 +58,5 @@ sources:
 - **フルアクセスは、Anthropicの事前の審査がありません。** 公式のページには、信頼できるアプリにだけ、フルアクセスを許すよう案内されています。フルアクセスは、自分が作ったアプリか、TeamやEnterpriseでは同じ組織の人が作ったアプリに限られると書かれています。
 - **入れられないArtifactがあります。** Claude Docs、Slides、Sheetsは、入れられないと書かれています。HIPAAに対応した組織と、ハイブリッド展開の組織も、使えません。
 - **TeamとEnterprise**: Teamは初期状態でオンで、フルアクセスはオフです。Enterpriseは、オーナーがオンにするまでオフです。個人のPro・Maxなどの個別の扱いは、「すべてのプラン」と書かれていて、プランごとの違いは確認できませんでした。
+- **使える環境**: 公式のページには、対象は「Claude for Mac and Windows」と書かれています。モバイルやブラウザでは使えない、という明記は、確認できませんでした。自分の環境で、確かめてください。
 - **確認できなかったこと**: アンインストールの方法、OSやClaudeアプリの必要な版、データの保存場所と期間は、公式のページに書かれていませんでした。
