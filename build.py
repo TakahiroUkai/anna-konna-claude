@@ -773,6 +773,7 @@ def render_index(tips, news, guides):
   {first_block}
   <section class="toc">
     <h2>活用方法の一覧</h2>
+    <p>はじめに、画面の操作だけで試せる初心者向けを並べています。設定が要る中級者向けは、その後ろです。</p>
     <details class="howto">
       <summary>探し方の説明を見る</summary>
       <dl>
@@ -783,7 +784,7 @@ def render_index(tips, news, guides):
       </dl>
     </details>
     {finder}
-    <ul class="card-list" id="tip-list">{"".join(card(t, "") for t in tl)}</ul>
+    <ul class="card-list" id="tip-list">{"".join(card(t, "") for t in sorted(tl, key=lambda t: t["level"] != "beginner"))}</ul>
     <p class="f-empty" id="f-empty" hidden>条件に合うものがありません。条件をゆるめてみてください。</p>
   </section>
   {latest}
