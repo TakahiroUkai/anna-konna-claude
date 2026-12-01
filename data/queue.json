@@ -762,5 +762,24 @@
       "claude-code",
       "files"
     ]
+  },
+  {
+    "slug": "voice-think-aloud-memo",
+    "title": "声で考えを話して、あとで要点メモにまとめる",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "code-permissions-deny-secrets",
+    "title": "Claude Codeに読ませたくないファイルを、権限のdenyで決める",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "claude-code",
+      "files"
+    ]
   }
 ]

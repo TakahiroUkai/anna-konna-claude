@@ -1051,5 +1051,45 @@
   "link": [
    "Monthly recap"
   ]
+ },
+ {
+  "id": "permission-rules",
+  "term": "権限ルール(allow・ask・deny)",
+  "reading": "けんげんるーる",
+  "category": "Claude Code",
+  "explain": "Claude Codeが、どの操作を、確認なしで行ってよいか(allow)、毎回確認するか(ask)、禁止するか(deny)を決める設定です。denyが最も優先されます。",
+  "link": [
+   "denyルール"
+  ]
+ },
+ {
+  "id": "voice-mode",
+  "term": "音声モード",
+  "reading": "おんせいもーど",
+  "category": "Claudeの機能",
+  "explain": "キーボードで入力する代わりに、声でClaudeと会話する機能です。話した内容は文字に直され、チャットの履歴に残ります。",
+  "link": [
+   "音声モード"
+  ]
+ },
+ {
+  "id": "push-to-talk",
+  "term": "プッシュトゥトーク",
+  "reading": "ぷっしゅとぅとーく",
+  "category": "Claudeの機能",
+  "explain": "ボタンを押している間だけ、声を聞き取る方式です。周りが騒がしいときや、途中で考えるときに向いています。",
+  "link": [
+   "プッシュトゥトーク"
+  ]
+ },
+ {
+  "id": "watchos",
+  "term": "watchOS(ウォッチオーエス)",
+  "reading": "うぉっちおーえす",
+  "category": "基本用語",
+  "explain": "Apple Watchの中で動く基本のソフト(OS)です。数字が大きいほど新しい版です。",
+  "link": [
+   "watchOS"
+  ]
  }
 ]
