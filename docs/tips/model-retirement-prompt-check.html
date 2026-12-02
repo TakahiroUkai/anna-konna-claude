@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>モデルの終了に備えて、いつもの依頼文を新しいモデルで試す点検表を作る | あんなことこんなことClaude</title>
+<meta name="description" content="Claudeのモデルには、公式が終了日を決めて、通知するものがあります。公式のモデル廃止のページで、通知から終了までの流れと、終了後の動きを整理し、自作ツールの依頼文を、終了前に新しいモデルで試す点検表の作り方をまとめます。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/model-retirement-prompt-check.html">
+<meta property="og:title" content="モデルの終了に備えて、いつもの依頼文を新しいモデルで試す点検表を作る | あんなことこんなことClaude">
+<meta property="og:description" content="Claudeのモデルには、公式が終了日を決めて、通知するものがあります。公式のモデル廃止のページで、通知から終了までの流れと、終了後の動きを整理し、自作ツールの依頼文を、終了前に新しいモデルで試す点検表の作り方をまとめます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/model-retirement-prompt-check.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "モデルの終了に備えて、いつもの依頼文を新しいモデルで試す点検表を作る", "description": "Claudeのモデルには、公式が終了日を決めて、通知するものがあります。公式のモデル廃止のページで、通知から終了までの流れと、終了後の動きを整理し、自作ツールの依頼文を、終了前に新しいモデルで試す点検表の作り方をまとめます。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/model-retirement-prompt-check.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-03">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>モデルの終了に備えて、いつもの依頼文を新しいモデルで試す点検表を作る</h1>
+    <p class="summary">Claudeのモデルには、公式が終了日を決めて、通知するものがあります。公式のモデル廃止のページで、通知から終了までの流れと、終了後の動きを整理し、自作ツールの依頼文を、終了前に新しいモデルで試す点検表の作り方をまとめます。</p>
+    <p class="stamp">2026-12-03 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約25分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-build.html">作る</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-chat.html">基本のチャット</a>、<a href="../tags/feature-files.html">ファイルの読み込み</a></td></tr><tr><th scope="row">作れるもの</th><td>「どのモデルIDを、どこで使っているか」の一覧と、新旧の出力を比べた点検表(合格・要直しの判定つき)</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論から書きます。自作のツールが、古いモデルIDのまま動いているなら、終了日の前に、新しいモデルで試す点検表を作ります。公式のページによると、終了したモデルへの依頼は失敗します。点検表があれば、「動くか」と「答えの質が変わっていないか」を、終了日の前に、自分の目で確かめられます。</p><p>「去年作った自作ツールが、ある日エラーで止まった」という人に、そのまま見せられる手順です。</p><section id="s1"><h2>ねらい</h2><ul><li>公式のページで、モデルの終了の流れを知ります。</li><li>自分が使っているモデルIDの一覧を作ります。</li><li>決まった依頼文を、新しいモデルで試して、前と比べる点検表を作ります。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>Claudeを組み込んだ、自作のツールや設定ファイル。Claude APIを使っていない人は、この記事は、読むだけで大丈夫です。</li><li>いつもの依頼文(<a class="term" href="../glossary/#term-prompt">プロンプト</a>)を、3〜5件。毎回、同じ形で使っているものを選びます。</li><li>試すための入力を、1件の依頼文につき1〜2件。個人情報や、<a class="term" href="../glossary/#term-api-key">APIキー</a>を含まない、練習用の文にします。</li><li>新しいモデルを動かせる環境。APIの開発画面など、使い慣れたものでかまいません。画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 点検の流れ</figcaption><ol class="flow"><li><strong>モデルIDを探す</strong><span>コードと設定ファイルを検索する</span></li><li><strong>利用を書き出す</strong><span>公式のページの案内どおり、利用状況をExportする</span></li><li><strong>終了日を確かめる</strong><span>公式の一覧で、使っている経路の日付を見る</span></li><li><strong>新旧で試す</strong><span>同じ入力を、同じ依頼文で、新旧に送る</span></li><li><strong>点検表で判定する</strong><span>合格・要直しを決めて、切り替える</span></li></ol></figure><ol><li>自分のコードと設定ファイルで、「claude-」で始まるモデルIDを検索します。見つかった場所と、IDを、一覧にします。</li><li>使い方が分からないときは、公式のページ(モデルの廃止)に書かれている方法があります。Claude Consoleの「Usage」ページで「Export」を押し、<a class="term" href="../glossary/#term-csv">CSV</a>で、APIキーごと・モデルごとの利用を見ます。CSVには、キーの名前が含まれるため、人に見せるときは気をつけます。</li><li>公式の一覧で、そのモデルの状態を見ます。公式のページには、状態は「Active」「Deprecated」「Retired」の順に進むと書かれています。「Deprecated」には、廃止日と、推奨の移行先が付きます。</li><li>日付は、使っている経路で確かめます。公式のページによると、終了日は、Anthropicが運営するプラットフォーム(Claude API、Claude Platform on AWS、Claude Models on Google Cloud(Anthropic運営)、Microsoft Foundry)に当てはまります。Amazon BedrockやGoogle運営のGoogle Cloud版は、独自の日程があると書かれています。</li><li>依頼文ごとに、同じ入力を、いまのモデルと、移行先のモデルに送ります。出力を、下の点検表に書き写します。</li><li>点検表の判定を見て、「要直し」の依頼文だけを直します。直したら、5に戻ります。</li><li>すべて「合格」になったら、モデルIDを切り替えます。切り替えのあとも、1〜2日は、エラーが出ていないかを見ます。</li></ol><figure class="fig fig-compare"><figcaption>図: 点検表の作例(中身は作例です)</figcaption><table><thead><tr><th scope="col">依頼文</th><th scope="col">見る点</th><th scope="col">判定</th></tr></thead><tbody><tr><td>議事録の要約</td><td>3行に収まっているか、決定事項が落ちていないか</td><td>合格 / 要直し</td></tr><tr><td>メールの下書き</td><td>敬語の強さ、長さの条件を守っているか</td><td>合格 / 要直し</td></tr><tr><td>データの整形</td><td>出力の形(表の列)が前と同じか</td><td>合格 / 要直し</td></tr></tbody></table></figure></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>点検表の「見る点」を作らせる</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた1か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>私は、Claudeを使った自作のツールを持っています。モデルを新しいものに切り替える前に、依頼文ごとの点検表を作りたいです。
+次の依頼文について、「新旧のモデルの出力を比べるときに見る点」を、5つずつ挙げてください。
+依頼文: <mark class="ph">(ここに、いつもの依頼文を貼る)</mark>
+条件: 見る点は、「はい・いいえ」で答えられる形にしてください。例:「出力は3行以内か」。私が書いていない仕様は、足さないでください。足りない情報があるときは、質問してください。</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>新旧の出力を、比べさせる</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた4か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>次は、同じ入力に対する、古いモデルの出力(A)と、新しいモデルの出力(B)です。点検表の「見る点」ごとに、A・Bそれぞれ「はい・いいえ」で答えてください。
+入力: <mark class="ph">(ここに貼る)</mark>
+A: <mark class="ph">(ここに貼る)</mark>
+B: <mark class="ph">(ここに貼る)</mark>
+見る点: <mark class="ph">(ここに貼る)</mark>
+条件: 最後に、Bが「合格」か「要直し」かを、理由1行で書いてください。判断に自信がないときは、「人が確認」と書いてください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時には、実際に新旧のモデルを動かして、出力を得ていません。そのため、出力の例は載せません。次のように確かめてください。</p><ul><li>依頼文を1件だけ選び、手順の5から試します。</li><li>「見る点」のうち、1つを、わざと、Bが守れない条件にします(例:「3行以内」を「2行以内」にする)。</li><li>比べさせたときに、「いいえ」と判定されるかを見ます。判定されなければ、見る点の書き方があいまいです。「はい・いいえ」で答えられる形に直します。</li></ul></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 同じ依頼文を、毎回、繰り返して使う自作ツール。終了日が決まっているモデルを、使い続けているとき。</li><li><strong>向かない場面</strong>: 1回きりの質問。毎回、人が読んで直す使い方。</li><li><strong>失敗例1: 終了日の直前まで放置する</strong>。公式のページには、終了日よりかなり前にテストするよう書かれています。公開済みのモデルは、少なくとも60日前に通知される、とも書かれています。通知が来たら、すぐ一覧を作ります。</li><li><strong>失敗例2: 新しいモデルの出力を、Claude任せで合格にする</strong>。比べさせた判定は、あくまで下書きです。「人が確認」が出たものは、自分の目で読みます。</li><li><strong>失敗例3: 本物のデータで試す</strong>。個人情報や、取引先の情報は、練習用の文に差し替えます。APIキーは、依頼文にも、チャットにも貼りません。</li><li><strong>失敗例4: 自分の経路の日付を見ない</strong>。Bedrockなどは、独自の日程があります。Claude APIの日付だけを見て、安心しないようにします。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>終了後のエラーが出たとき</strong>: 公式のページによると、Claude APIでは、<a class="term" href="../glossary/#term-messages-api">Messages API</a>が404の「not_found_error」を返します。まず、モデルIDが、終了したものでないかを見ます。</li><li><strong>どこでモデルを使っているか分からないとき</strong>: コードと設定ファイルの検索に加えて、Consoleの「Usage」のExportで、モデルごとの利用を見ます。</li><li><strong>新しいモデルに切り替えたら、出力の形が変わったとき</strong>: 依頼文に、出力の形(行数、列、見出し)を、具体的に書き足します。公式の移行ガイドの中身は、この記事では確認できませんでした。切り替える前に、公式のガイドで、変更点を読んでください。</li><li><strong>移行先を、どれにするか迷うとき</strong>: 公式の一覧に、推奨の移行先が書かれています。たとえばSonnet 4.5の推奨は、「claude-sonnet-5-5」と書かれています。ただし、あなたの使い方に合うかは、点検表で決めます。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="build" data-features="claude-code files" data-text="claude codeに読ませたくないファイルを、権限のdenyで決める claude codeの権限ルール(allow・ask・deny)の評価順と書き方を、公式のドキュメントで整理します。.envなどのファイルを読ませない設定を、練習用のダミーファイルで試し、denyで止まらない読み方があることも確かめます。 作る claude code ファイルの読み込み"><a class="card-title" href="../tips/code-permissions-deny-secrets.html">Claude Codeに読ませたくないファイルを、権限のdenyで決める</a><p class="card-sum">Claude Codeの権限ルール(allow・ask・deny)の評価順と書き方を、公式のドキュメントで整理します。.envなどのファイルを読ませない設定を、練習用のダミーファイルで試し、denyで止まらない読み方があることも確かめます。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">作る</span><span class="chip chip-f">Claude Code</span><span class="chip chip-f">ファイルの読み込み</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" rel="noopener" target="_blank">Claude Platform Docs「Model deprecations」(通知から終了までの状態の流れ、60日前の通知の方針、終了後に404のエラーになること、移行の進め方、利用状況のExport、Sonnet 4.5の日付、経路ごとに日程が違うことの確認。2026年12月3日に確認)</a></li><li><a href="https://platform.claude.com/docs/en/release-notes/overview" rel="noopener" target="_blank">Claude Platform Docs「Claude Platform release notes」(2026年11月30日の項目に、Sonnet 4.5の提供終了と、Sonnet 5.5への移行の案内があることの確認。2026年12月3日に確認)</a></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/model-retirement-prompt-check.html" data-title="モデルの終了に備えて、いつもの依頼文を新しいモデルで試す点検表を作る | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmodel-retirement-prompt-check.html&amp;text=%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E7%B5%82%E4%BA%86%E3%81%AB%E5%82%99%E3%81%88%E3%81%A6%E3%80%81%E3%81%84%E3%81%A4%E3%82%82%E3%81%AE%E4%BE%9D%E9%A0%BC%E6%96%87%E3%82%92%E6%96%B0%E3%81%97%E3%81%84%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A7%E8%A9%A6%E3%81%99%E7%82%B9%E6%A4%9C%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmodel-retirement-prompt-check.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmodel-retirement-prompt-check.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmodel-retirement-prompt-check.html&amp;title=%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E7%B5%82%E4%BA%86%E3%81%AB%E5%82%99%E3%81%88%E3%81%A6%E3%80%81%E3%81%84%E3%81%A4%E3%82%82%E3%81%AE%E4%BE%9D%E9%A0%BC%E6%96%87%E3%82%92%E6%96%B0%E3%81%97%E3%81%84%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A7%E8%A9%A6%E3%81%99%E7%82%B9%E6%A4%9C%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>

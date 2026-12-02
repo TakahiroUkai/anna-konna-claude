@@ -781,5 +781,15 @@
       "claude-code",
       "files"
     ]
+  },
+  {
+    "slug": "model-retirement-prompt-check",
+    "title": "モデルの終了に備えて、いつもの依頼文を新しいモデルで試す点検表を作る",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "chat",
+      "files"
+    ]
   }
 ]
