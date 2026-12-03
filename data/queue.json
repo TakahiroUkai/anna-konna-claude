@@ -791,5 +791,101 @@
       "chat",
       "files"
     ]
+  },
+  {
+    "slug": "notice-deadline-table",
+    "title": "お知らせプリントを、やることと期限の表にする",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "prompt-injection-self-test",
+    "title": "資料の中の「仕込まれた指示」に従わないかを、テスト文で確かめる",
+    "level": "intermediate",
+    "purpose": "learn",
+    "features": [
+      "chat",
+      "files"
+    ]
+  },
+  {
+    "slug": "manual-troubleshoot-steps",
+    "title": "説明書を渡して、困りごとの確認手順を引き出す",
+    "level": "beginner",
+    "purpose": "research",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "csv-total-cross-check",
+    "title": "CSVの集計結果を、別の方法で検算してもらう",
+    "level": "intermediate",
+    "purpose": "research",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "inquiry-message-draft",
+    "title": "起きたことを時系列にして、問い合わせ文を作る",
+    "level": "beginner",
+    "purpose": "write",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "claude-code-plan-before-edit",
+    "title": "Claude Codeに、直す前の計画を出させて確かめる",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "claude-code"
+    ]
+  },
+  {
+    "slug": "menu-from-leftovers",
+    "title": "残っている食材から、数日分の献立と買い足しを決める",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "report-claim-evidence-check",
+    "title": "長い資料の主張と根拠を、対応表にして点検する",
+    "level": "intermediate",
+    "purpose": "research",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "english-reply-draft",
+    "title": "英語のメールを読み解いて、返信の下書きを作る",
+    "level": "beginner",
+    "purpose": "write",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "cowork-output-diff-check",
+    "title": "Coworkに作業を任せたあと、変わった点を一覧で確かめる",
+    "level": "intermediate",
+    "purpose": "organize",
+    "features": [
+      "cowork",
+      "files"
+    ]
   }
 ]

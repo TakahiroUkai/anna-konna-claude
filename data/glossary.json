@@ -1091,5 +1091,25 @@
   "link": [
    "watchOS"
   ]
+ },
+ {
+  "id": "canary-string",
+  "term": "目印の言葉(テスト用)",
+  "reading": "めじるしのことば",
+  "category": "セキュリティ",
+  "explain": "テストのために、わざと資料に入れる、ふだんは出てこない言葉です。回答にその言葉が出たら、資料の中の指示が影響した手がかりになります。",
+  "link": [
+   "目印の言葉"
+  ]
+ },
+ {
+  "id": "claude-science",
+  "term": "Claude Science(クロード サイエンス)",
+  "reading": "くろーど さいえんす",
+  "category": "Claudeの機能",
+  "explain": "科学の研究向けに、解析のコードを書いて動かす、データベースを調べる、といった道具をClaudeに加える機能(ベータ)です。",
+  "link": [
+   "Claude Science"
+  ]
  }
 ]
