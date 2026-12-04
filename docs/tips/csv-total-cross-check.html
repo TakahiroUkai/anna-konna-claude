@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>CSVの合計、そのまま信じない。Claudeに別の方法で検算させる | あんなことこんなことClaude</title>
+<meta name="description" content="売上や家計のCSVを集計するとき、先にデータの乱れを調べ、別の会話で引き算の検算をする手順です。練習用CSVでは、元の合計6,150円に対し、10月分は仮の扱いで4,250円でした。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/csv-total-cross-check.html">
+<meta property="og:title" content="CSVの合計、そのまま信じない。Claudeに別の方法で検算させる | あんなことこんなことClaude">
+<meta property="og:description" content="売上や家計のCSVを集計するとき、先にデータの乱れを調べ、別の会話で引き算の検算をする手順です。練習用CSVでは、元の合計6,150円に対し、10月分は仮の扱いで4,250円でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/csv-total-cross-check.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CSVの合計、そのまま信じない。Claudeに別の方法で検算させる", "description": "売上や家計のCSVを集計するとき、先にデータの乱れを調べ、別の会話で引き算の検算をする手順です。練習用CSVでは、元の合計6,150円に対し、10月分は仮の扱いで4,250円でした。", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/csv-total-cross-check.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-05">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>CSVの合計、そのまま信じない。Claudeに別の方法で検算させる</h1>
+    <p class="summary">売上や家計のCSVを集計するとき、先にデータの乱れを調べ、別の会話で引き算の検算をする手順です。練習用CSVでは、元の合計6,150円に対し、10月分は仮の扱いで4,250円でした。</p>
+    <p class="stamp">2026-12-05 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約25分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-research.html">調べる</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-files.html">ファイルの読み込み</a>、<a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>除いた行と理由がたどれる分類別の集計表と、別の会話で出した検算の式</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「合計の数字は、除いた行まで見てから信じる」です。下の練習用<a class="term" href="../glossary/#term-csv">CSV</a>では、末尾の合計行は6,150円でした。重複らしい行と11月の行を除いた10月分は、4,250円になりました。</p><p>「その合計、何を足した数字ですか」と聞かれて困ったことがある人向けの手順です。</p><figure class="fig fig-compare"><figcaption>図: 同じ答えをもう一度聞くのと、別の方法で検算するのとの違い</figcaption><table><thead><tr><th scope="col">もう一度「合っている?」と聞く</th><th scope="col">別の方法で検算する</th></tr></thead><tbody><tr><td>同じ考え方をなぞることがある</td><td>全部の合計から、除く行を引いていく</td></tr><tr><td>どの行を使ったかが残りにくい</td><td>行番号と理由が残る</td></tr><tr><td>自分で確かめる場所がない</td><td>表計算ソフトの式で確かめられる</td></tr></tbody></table></figure><figure class="fig fig-flow"><figcaption>図: 集計から、検算まで</figcaption><ol class="flow"><li><strong>データの乱れを調べる</strong><span>空欄、重複、合計行、表記ゆれ</span></li><li><strong>コードで集計する</strong><span>除いた行と理由を出してもらう</span></li><li><strong>判断する</strong><span>「要確認」は自分や担当者が決める</span></li><li><strong>別の会話で検算する</strong><span>引き算と、分類ごとの式</span></li><li><strong>表計算ソフトで確かめる</strong><span>式を入れて、同じ数になるか見る</span></li></ol></figure><section id="s1"><h2>ねらい</h2><ul><li>集計の前に、結果を変えるデータの乱れを見つけます。</li><li>どの行を入れて、どの行を除いたかを、あとからたどれるようにします。</li><li>計算の一致と、判断の正しさを、分けて確かめます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>CSVファイル(表の項目をカンマで区切った形式)。まずは下の練習用で試します。公式ヘルプには、CSVやTSVをアップロードして分析できる、1ファイル30MBまで、と書かれています。</li><li>コードを実行する設定。公式ヘルプでは、Free、Pro、Max、Ultraは Settings の Capabilities にある「Code execution and file creation」(新しい画面では「Create and edit files」)で、初期状態はオンです。TeamとEnterpriseは、組織の管理者が切り替えます。</li><li>表計算ソフト。最後の確認に使います。</li><li>氏名、住所、電話番号、口座番号などの列は、渡す前に消します。仕事のデータは、所属先の決まりを先に確かめます。</li></ul><figure class="fig fig-prompt"><figcaption>練習用CSV(架空。ファイル名 sales.csv で保存)</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>日付,伝票番号,分類,品名,金額
+2026-10-01,A001,文具,ノート,1200
+2026-10-02,A002,食品,お茶,800
+2026-10-02,A002,食品,お茶,800
+2026-10-03,A003,文具 ,ペン,450
+2026-10-05,A004,雑貨,マグカップ,&quot;1,500&quot;
+2026-10-07,A005,食品,菓子,
+2026-10-08,A006,文房具,付せん,300
+2026/10/09,A007,雑貨,タオル,900
+2026-11-01,A008,食品,コーヒー,1100
+2026-10-12,A009,雑貨,返品 タオル,-900
+,,,合計,6150</code></pre></div></figure></section><section id="s3" class="steps"><h2>手順</h2><ol><li>元のファイルは残し、写しを使います。</li><li>CSVをClaudeに添付して、下の1つ目の<a class="term" href="../glossary/#term-prompt">プロンプト</a>を送ります。</li><li>「除いた行」と「要確認」を読みます。重複が本当の二重入力かは、伝票などの元の記録で決めます。</li><li>新しい会話を開き、同じCSVを添付して、2つ目のプロンプトを送ります。1回目の分類別の数字だけを書き込みます。除き方は伝えません。</li><li>表計算ソフトでCSVを開き、検算で出た式を入れます。</li><li>合わないときは、数字を直さず、行の扱いの違いを探します。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>1. 乱れを調べてから集計する</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: 添付したCSV(架空の売上の記録)から、2026年10月分の金額を、分類ごとに合計したいです。
+期待する動作: まず、データの行数、列の名前、空欄、同じ内容の重複、合計の行、分類の表記ゆれ、日付と金額の書き方の違いを調べて一覧にしてください。次に、コードを実行して、分類ごとの件数と合計を表にしてください。
+条件:
+- 除いた行、まとめた分類は、ファイルの行番号(見出しを1行目とする)と理由を示してください。
+- 判断が分かれる点は「要確認」とし、仮にどう扱ったかを書いてください。
+- 元の合計の行は信用せず、集計に含めないでください。
+- 実行したコードも示してください。</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>2. 新しい会話で、引き算の検算をする</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: 添付のCSV(架空の売上の記録)について、別の会話で2026年10月分を集計し、次の結果になりました。
+文具 1,950円 / 食品 800円 / 雑貨 1,500円 / 総計 4,250円
+期待する動作: この数字を、前とは別の方法で検算してください。
+条件:
+- 「金額のある行(元の合計の行を除く)を全部足した額」から、10月の集計に入れない行の金額を1行ずつ引いて、総計と一致するかを確かめてください。
+- 引いた行は、行番号(見出しを1行目とする)、金額、理由を表にしてください。
+- 分類ごとに、足した行の行番号と金額を式の形で示してください。
+- 一致しないときは、数字を合わせにいかず、違いが出た行を示してください。
+- 私が表計算ソフトで確かめる場所も、3つ挙げてください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時に、上の練習用CSVと2つの依頼文で、1回ずつ実行しました。2回目は、1回目を見ていない別の作業用の会話です。毎回、同じ出力になるとは限りません。自分の画面で試した結果ではないため、表の見た目などは違うことがあります。</p><figure class="fig fig-output"><figcaption>1回目の出力の抜粋(表を箇条書きに直して掲載。コードは省略)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>文具 3件 1,950円(2、5、8行目)/食品 1件 800円(3行目)/雑貨 3件 1,500円(6、9、11行目)/総計 7件 4,250円
+除いた行:4行目(3行目と全列が同じ・要確認)、7行目(金額が空欄・要確認)、10行目(11月の日付・要確認)、12行目(元の合計行)
+要確認の影響:4行目も入れると総計5,050円。10行目の日付が10月の誤りなら5,350円。返品の行を除くと5,150円。
+元の合計6,150は、重複の4行目と11月の10行目も含んだ金額です。</code></pre></div></figure><figure class="fig fig-output"><figcaption>2回目(検算)の出力の抜粋</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>総計4,250円は一致しました。
+6,150 − 800(4行目) − 1,100(10行目) = 4,250
+一致したのは計算です。どの行を入れるかは、前回の数字が再現できる扱いを置いています(推定)。
+表計算ソフトで:=SUM(E2:E11)-E4-E10 が 4250 になるか確認します。</code></pre></div></figure><p>大事なのは「一致したのは計算」という一文です。4行目が二重入力かどうかは、検算では決まりません。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 家計の明細、小さな店の売上、参加費の集計など、行を目で追える量のデータ。</li><li><strong>向かない場面</strong>: 決算や税の申告のように、そのまま提出する数字。担当者や専門家の確認が必要です。</li><li><strong>失敗例1: 検算に除き方まで教える</strong>。同じ扱いをなぞるだけになります。数字だけを渡します。ただし2回目も同じCSVとAIを使うため、独立した保証にはなりません。</li><li><strong>失敗例2: 一致を「正しい」と読む</strong>。両方が同じ思い込みをすることもあります。「要確認」は元の記録で決めます。</li><li><strong>失敗例3: 合計行を一緒に足す</strong>。依頼文で除くよう伝え、除いた行にその行番号があるかを見ます。</li><li><strong>失敗例4: 表記ゆれを黙ってまとめる</strong>。「文具」と「文房具」が同じかは、自分が決めます。</li></ul><figure class="fig fig-compare"><figcaption>図: 数が合わないときの切り分け</figcaption><table><thead><tr><th scope="col">症状</th><th scope="col">まず見るところ</th></tr></thead><tbody><tr><td>総計が合わない</td><td>除いた行の番号が、1回目と2回目で同じか</td></tr><tr><td>分類だけ合わない</td><td>末尾の空白、言い方の違い</td></tr><tr><td>表計算ソフトと合わない</td><td>金額が文字として読まれていないか</td></tr><tr><td>行番号がずれる</td><td>見出しを1行目として数えたか、空行がないか</td></tr></tbody></table></figure></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>コードを実行せず、暗算のように答えるとき</strong>: 設定がオンかを確かめて、「コードを実行して、コードも見せて」と頼みます。</li><li><strong>文字化けするとき</strong>: 表計算ソフトで読み込むときに、<a class="term" href="../glossary/#term-char-encoding">文字コード</a>(文字を保存する形式)をUTF-8にします。</li><li><strong>=SUM(E2:E11) が6150にならないとき</strong>: 「1,500」などが文字として読まれていないかを見ます。</li><li><strong>ファイルに指示のような文が入っているとき</strong>: 公式ヘルプは、外部のファイルに仕込まれた指示にClaudeがだまされる危険を挙げています。出どころの分からないファイルは渡さず、想定外の動きがあれば止めます。</li><li><strong>外部への接続が気になるとき</strong>: 公式ヘルプによると、Free、Pro、Max、Ultraはネットワーク接続が初期状態でオンで、設定の「Allow network egress」で切り替えます。<a class="term" href="../glossary/#term-connector">コネクタ</a>(外部サービスとの接続)は、これを切っても送信できる場合があります。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="build" data-features="artifacts docs-slides" data-text="sheetsの数式を、検算して直してもらう claude sheetsが作った数式が正しいかを、答えの分かる数字で試して確かめます。範囲を選んで理由を聞く、直した場所を見る、前の版に戻す、といった公式の機能と、切り分けの順番、守るべき注意点まで書きます。 作る artifacts docs・slides・design"><a class="card-title" href="../tips/sheets-formula-check.html">Sheetsの数式を、検算して直してもらう</a><p class="card-sum">Claude Sheetsが作った数式が正しいかを、答えの分かる数字で試して確かめます。範囲を選んで理由を聞く、直した場所を見る、前の版に戻す、といった公式の機能と、切り分けの順番、守るべき注意点まで書きます。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">作る</span><span class="chip chip-f">Artifacts</span><span class="chip chip-f">Docs・Slides・Design</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener" target="_blank">Claude ヘルプセンター「Create and edit files with Claude」(CSVのアップロードと分析、コード実行の設定、30MBの上限、ネットワーク接続の初期設定、安全面の注意の確認。2026年12月5日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/csv-total-cross-check.html" data-title="CSVの合計、そのまま信じない。Claudeに別の方法で検算させる | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fcsv-total-cross-check.html&amp;text=CSV%E3%81%AE%E5%90%88%E8%A8%88%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E4%BF%A1%E3%81%98%E3%81%AA%E3%81%84%E3%80%82Claude%E3%81%AB%E5%88%A5%E3%81%AE%E6%96%B9%E6%B3%95%E3%81%A7%E6%A4%9C%E7%AE%97%E3%81%95%E3%81%9B%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fcsv-total-cross-check.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fcsv-total-cross-check.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fcsv-total-cross-check.html&amp;title=CSV%E3%81%AE%E5%90%88%E8%A8%88%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E4%BF%A1%E3%81%98%E3%81%AA%E3%81%84%E3%80%82Claude%E3%81%AB%E5%88%A5%E3%81%AE%E6%96%B9%E6%B3%95%E3%81%A7%E6%A4%9C%E7%AE%97%E3%81%95%E3%81%9B%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
