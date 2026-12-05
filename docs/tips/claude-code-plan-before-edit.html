@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>直す前に計画を出させる。割り勘の1行修正が「残り-20円」になる例 | あんなことこんなことClaude</title>
+<meta name="description" content="Claude Codeのプランモードで直す前の計画を出させ、実装後に差分と照らし合わせる手順です。練習用の例では、直す所が1行ではなく4ファイルでした。計画中も無条件に安全とは限らない点も説明します。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-plan-before-edit.html">
+<meta property="og:title" content="直す前に計画を出させる。割り勘の1行修正が「残り-20円」になる例 | あんなことこんなことClaude">
+<meta property="og:description" content="Claude Codeのプランモードで直す前の計画を出させ、実装後に差分と照らし合わせる手順です。練習用の例では、直す所が1行ではなく4ファイルでした。計画中も無条件に安全とは限らない点も説明します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-plan-before-edit.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "直す前に計画を出させる。割り勘の1行修正が「残り-20円」になる例", "description": "Claude Codeのプランモードで直す前の計画を出させ、実装後に差分と照らし合わせる手順です。練習用の例では、直す所が1行ではなく4ファイルでした。計画中も無条件に安全とは限らない点も説明します。", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-plan-before-edit.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>直す前に計画を出させる。割り勘の1行修正が「残り-20円」になる例</h1>
+    <p class="summary">Claude Codeのプランモードで直す前の計画を出させ、実装後に差分と照らし合わせる手順です。練習用の例では、直す所が1行ではなく4ファイルでした。計画中も無条件に安全とは限らない点も説明します。</p>
+    <p class="stamp">2026-12-06 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約25分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-build.html">作る</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-claude-code.html">Claude Code</a></td></tr><tr><th scope="row">作れるもの</th><td>変えるファイル・触らないファイル・確かめる数字が並んだ計画と、実装後の照合表</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「計画を先に出させ、実装後に<a class="term" href="../glossary/#term-git-diff">差分</a>と照らす」です。下の練習用の例では、直したいのは端数の計算1行でした。ところが計画では、4ファイルを直す必要がありました。計算だけ直すと、1000円を3人で割ったとき「残り -20円は幹事が払います」と表示されます。</p><p>「ちょっと直して」と頼んで、思わぬ所まで変わった経験がある人向けです。</p><figure class="fig fig-flow"><figcaption>図: 計画から照合まで</figcaption><ol class="flow"><li><strong>状態を保存する</strong><span>gitで<a class="term" href="../glossary/#term-commit">コミット</a>しておく</span></li><li><strong><a class="term" href="../glossary/#term-plan-mode">プランモード</a>にする</strong><span>画面下の表示を確かめる</span></li><li><strong>計画を出させる</strong><span>変える所、変えない所、数字</span></li><li><strong>直してから承認する</strong><span>判断が分かれる点を決める</span></li><li><strong>差分と照らす</strong><span>計画にない変更がないか</span></li></ol></figure><section id="s1"><h2>ねらい</h2><ul><li>直す前に、影響の範囲を読めるようにします。</li><li>「直った」を、数字の合う合わないで判定できるようにします。</li><li>計画と実際の変更の違いを、あとから説明できるようにします。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li><a class="term" href="../glossary/#term-claude-code">Claude Code</a>(コードを書く、動かす作業をClaudeに任せる道具)。</li><li><a class="term" href="../glossary/#term-git-tool">gitで管理</a>している練習用フォルダ。始める前にコミット(変更の記録)をします。</li><li>秘密の情報や本番のデータがない場所。</li><li>下の4ファイル(架空の練習用)。</li></ul><figure class="fig fig-prompt"><figcaption>練習用ファイル(それぞれの名前で保存)</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>split.py
+def per_person(total, people):
+    return total // people
+
+message.py
+import sys
+from split import per_person
+
+def build(total, people):
+    each = per_person(total, people)
+    rest = total - each * people
+    return f&quot;1人 {each}円です。残り {rest}円は幹事が払います。&quot;
+
+if __name__ == &quot;__main__&quot;:
+    print(build(int(sys.argv[1]), int(sys.argv[2])))
+
+test_split.py
+import unittest
+from split import per_person
+
+class PerPersonTest(unittest.TestCase):
+    def test_divides(self):
+        self.assertEqual(per_person(3000, 3), 1000)
+
+    def test_rounds_down(self):
+        self.assertEqual(per_person(1000, 3), 333)
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+
+README.md
+使い方: python3 message.py 合計金額 人数
+端数は切り捨て、残りは幹事が払います。</code></pre></div></figure></section><section id="s3" class="steps"><h2>手順</h2><ol><li><code>git status</code> で、未保存の変更がないことを確かめます。</li><li>プランモードにします。公式では、Shift+Tabで切り替える、依頼の頭に <code>/plan</code> を付ける、<code>claude --permission-mode plan</code> で起動する、の方法があります。画面下の表示が「plan mode on」かを見ます。</li><li>下の1つ目の<a class="term" href="../glossary/#term-prompt">プロンプト</a>を送ります。</li><li>計画を読みます。直したいときは、公式ではCtrl+Gで計画をエディタ(文章を編集するソフト)に開けます。</li><li>承認します。1件ずつ確かめたいときは「Yes, manually approve edits」を選びます。直させるときは「No, keep planning」です。承認の画面でShift+Tabを押すと、承認になります。抜けるだけのときは、先にEscを押します。</li><li>実装後に、2つ目のプロンプトで照合します。自分でも <code>git diff</code> を読みます。</li></ol><aside class="note"><figcaption>プランモードでも、確かめておくこと</figcaption><p>公式の説明では、プランモードは元のコードを編集しませんが、調査のためのコマンドは実行されることがあります。扱いは環境で違います。また、bypass permissions(確認を省く設定)を使える対話型の端末では、計画中の編集やコマンドが、確認なしで実行される場合があります。この設定の状態で、プランモードを安全装置にしないでください。止めたい操作は、deny ルール(禁止の設定)で指定します。</p></aside></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>1. 直す前の計画を出させる</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: このフォルダは、割り勘の1人分を計算する小さなPythonのプログラムです。今は端数を切り捨てています。
+期待する動作: 1人分を10円単位で切り上げるように直したいです。まだファイルは変えず、計画だけを出してください。
+現状と課題: 直す場所が1か所とは限らないと思っています。
+計画には、次の5つを入れてください。
+1. 変えるファイルと、変える理由
+2. 変えないファイルと、触らない理由
+3. 影響を受ける呼び出し元と、テスト
+4. 直ったことを確かめるコマンドと、期待する結果(数字で)
+5. 判断が分かれる点(私が決めること)</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>2. 実装後に、計画と照合する</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>さきほど承認した計画と、実際の変更を照らし合わせてください。
+1. git status と git diff --stat を実行し、結果をそのまま見せてください。
+2. 表にしてください。列は「ファイル|計画にあったか|実際に変わったか|ひとこと」。
+3. 計画にない変更があれば、理由を説明してください。元に戻すかは私が決めます。
+4. 計画に書いた確認コマンドを実行し、期待した結果と実際の出力を並べてください。実行していないものは「未実行」と書いてください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時に、上とほぼ同じ練習用フォルダ(ファイル冒頭の説明文などがある版)で1回ずつ実行しました。Claude Codeのプランモードの画面ではありません。Claudeの別の作業用の会話に「読むだけで、編集も実行もしない」と指示して計画を出させました。そのあと承認して実装させています。計画の前後で、ファイルの内容が同じことも確かめました。毎回、同じ出力になるとは限りません。</p><figure class="fig fig-output"><figcaption>計画の抜粋</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>直す場所は1か所ではありません。計算だけ直すと、1000円・3人で「残り -20円は幹事が払います」と表示されます。
+変える: split.py(切り上げ)/message.py(余りの計算と文面)/test_split.py(期待値333を340に)/README.md(端数の説明)
+確かめる: message.py 1000 3 → 1人 340円です。20円余ります。 / 3001 3 → 1人 1010円です。29円余ります。
+決めてほしい点: 余ったお金の扱い、余り0円のときの文面、10円単位を固定にするか、など</code></pre></div></figure><figure class="fig fig-output"><figcaption>実装後の照合の抜粋</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>git diff --stat: 4 files changed, 17 insertions(+), 6 deletions(-)
+追跡しているファイルには、計画外の変更はありません。
+ただし、計画時にあった __pycache__/ が存在しませんでした。いつ、なぜ消えたかは分かりません。
+確認コマンド6件は、期待どおり(テストは5件成功)</code></pre></div></figure><p><code>__pycache__/</code>(Pythonが自動で作る控え)は、実は筆者の側の作業で、途中に消したものでした。Claudeは理由を作らず、「分かりません」と報告しました。照合の表で大事なのは、こうした小さな違いを自分で説明できることです。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: <a class="term" href="../glossary/#term-caller">呼び出し元</a>がある関数の変更、表示の文面も変わる直し、他人のコードの修正。</li><li><strong>向かない場面</strong>: 誤字1つの直し。計画を読む手間のほうが大きくなります。</li><li><strong>失敗例1: 「直して」だけで頼む</strong>。期待する数字を書くと、判定できます。</li><li><strong>失敗例2: 計画を読まずに承認する</strong>。「変えないファイル」と「決めてほしい点」を先に読みます。</li><li><strong>失敗例3: テストが通れば終わりにする</strong>。テストを書き換えた場合は、期待値の変更が正しいかを自分で見ます。</li><li><strong>失敗例4: コミットせずに始める</strong>。もとの状態との違いが分からなくなります。</li></ul><figure class="fig fig-compare"><figcaption>図: うまくいかないときの切り分け</figcaption><table><thead><tr><th scope="col">症状</th><th scope="col">まず見るところ</th></tr></thead><tbody><tr><td>計画中に確認なしで操作が走る</td><td><a class="term" href="../glossary/#term-permission-mode">権限モード</a>と、起動時の設定</td></tr><tr><td>計画が浅い</td><td>呼び出し元を検索させたか</td></tr><tr><td>数字が期待と違う</td><td>期待値の計算を手で確かめる</td></tr><tr><td>計画にないファイルが変わった</td><td>git diff で中身を読み、理由を聞く</td></tr></tbody></table></figure></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>起動直後の表示が別のモードのとき</strong>: Shift+Tabで切り替えます。公式には、環境や版によって「auto」で始まる場合があると書かれています。毎回プランモードで始めたいときは、設定の <code>defaultMode</code> を <code>plan</code> にする方法が公式に載っています。</li><li><strong>計画が毎回長いとき</strong>: 「40行以内」と条件を足します。</li><li><strong>外部への接続が出てくるとき</strong>: 計画の段階で、接続先と目的を説明させます。分からないうちは承認しません。</li><li><strong>鍵やパスワードがあるフォルダのとき</strong>: 練習用の写しで試します。読ませたくないファイルは deny ルールで指定します。画面やコマンドは変わることがあります。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="build" data-features="claude-code files" data-text="claude codeに読ませたくないファイルを、権限のdenyで決める claude codeの権限ルール(allow・ask・deny)の評価順と書き方を、公式のドキュメントで整理します。.envなどのファイルを読ませない設定を、練習用のダミーファイルで試し、denyで止まらない読み方があることも確かめます。 作る claude code ファイルの読み込み"><a class="card-title" href="../tips/code-permissions-deny-secrets.html">Claude Codeに読ませたくないファイルを、権限のdenyで決める</a><p class="card-sum">Claude Codeの権限ルール(allow・ask・deny)の評価順と書き方を、公式のドキュメントで整理します。.envなどのファイルを読ませない設定を、練習用のダミーファイルで試し、denyで止まらない読み方があることも確かめます。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">作る</span><span class="chip chip-f">Claude Code</span><span class="chip chip-f">ファイルの読み込み</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://code.claude.com/docs/en/permission-modes" rel="noopener" target="_blank">Claude Code Docs「Choose a permission mode」(プランモードでできること、入り方と抜け方、承認時の選択肢、Ctrl+Gでの計画の編集、計画中のコマンドの扱い、bypass permissionsの例外、起動時の既定モードの確認。2026年12月6日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-plan-before-edit.html" data-title="直す前に計画を出させる。割り勘の1行修正が「残り-20円」になる例 | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-plan-before-edit.html&amp;text=%E7%9B%B4%E3%81%99%E5%89%8D%E3%81%AB%E8%A8%88%E7%94%BB%E3%82%92%E5%87%BA%E3%81%95%E3%81%9B%E3%82%8B%E3%80%82%E5%89%B2%E3%82%8A%E5%8B%98%E3%81%AE1%E8%A1%8C%E4%BF%AE%E6%AD%A3%E3%81%8C%E3%80%8C%E6%AE%8B%E3%82%8A-20%E5%86%86%E3%80%8D%E3%81%AB%E3%81%AA%E3%82%8B%E4%BE%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-plan-before-edit.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-plan-before-edit.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-plan-before-edit.html&amp;title=%E7%9B%B4%E3%81%99%E5%89%8D%E3%81%AB%E8%A8%88%E7%94%BB%E3%82%92%E5%87%BA%E3%81%95%E3%81%9B%E3%82%8B%E3%80%82%E5%89%B2%E3%82%8A%E5%8B%98%E3%81%AE1%E8%A1%8C%E4%BF%AE%E6%AD%A3%E3%81%8C%E3%80%8C%E6%AE%8B%E3%82%8A-20%E5%86%86%E3%80%8D%E3%81%AB%E3%81%AA%E3%82%8B%E4%BE%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>

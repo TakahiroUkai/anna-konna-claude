@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>お店への問い合わせは、先に時系列の表を作る。日付の食い違いにも気づける | あんなことこんなことClaude</title>
+<meta name="description" content="思い出した順のメモをClaudeに渡し、日付順の表にしてから問い合わせ文を作る方法です。架空の例では、電話の日と箱を開けた日が前後する可能性が指摘されました。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/inquiry-message-draft.html">
+<meta property="og:title" content="お店への問い合わせは、先に時系列の表を作る。日付の食い違いにも気づける | あんなことこんなことClaude">
+<meta property="og:description" content="思い出した順のメモをClaudeに渡し、日付順の表にしてから問い合わせ文を作る方法です。架空の例では、電話の日と箱を開けた日が前後する可能性が指摘されました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/inquiry-message-draft.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "お店への問い合わせは、先に時系列の表を作る。日付の食い違いにも気づける", "description": "思い出した順のメモをClaudeに渡し、日付順の表にしてから問い合わせ文を作る方法です。架空の例では、電話の日と箱を開けた日が前後する可能性が指摘されました。", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/inquiry-message-draft.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>お店への問い合わせは、先に時系列の表を作る。日付の食い違いにも気づける</h1>
+    <p class="summary">思い出した順のメモをClaudeに渡し、日付順の表にしてから問い合わせ文を作る方法です。架空の例では、電話の日と箱を開けた日が前後する可能性が指摘されました。</p>
+    <p class="stamp">2026-12-06 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約10分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-write.html">書く</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>「日付|起きたこと|手元の証拠」の表と、300字以内の問い合わせ文、送る前の確認3つ</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「文章を作る前に、日付順の表を作る」です。表にすると、抜けや食い違いが目に入ります。下の架空の例では、電話をした日が、箱を開けた日より前になるかもしれないと指摘されました。</p><p>「何から書けばいいか分からず、問い合わせを後回しにしている」。そんな家族や友人に、そのまま渡せる形です。</p><figure class="fig fig-flow"><figcaption>図: メモから問い合わせ文まで</figcaption><ol class="flow"><li><strong>思い出した順に書く</strong><span>順番も言い回しも気にしない</span></li><li><strong>日付順の表にする</strong><span>日付、起きたこと、手元の証拠</span></li><li><strong>食い違いを直す</strong><span>あいまいな日付は記録で確かめる</span></li><li><strong>問い合わせ文にする</strong><span>事実と希望を分けて短く</span></li><li><strong>送る前に読む</strong><span>自分の記録と照らし合わせる</span></li></ol></figure><section id="s1"><h2>ねらい</h2><ul><li>ばらばらの記憶を、相手が読める順番に並べます。</li><li>起きた事実と、自分の希望を分けます。</li><li>日付や証拠の抜けに、送る前に気づきます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>思い出せることのメモ。箇条書きで十分です。</li><li>手元の記録。注文確認メール、配送の通知、写真、通話の履歴など。</li><li>してほしいこと(交換、返金、修理、説明など)。</li><li>氏名、住所、電話番号、カード番号は、Claudeに渡す必要はありません。文面ができてから、自分で書き足します。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><ol><li>起きたことを、思い出した順に書きます。分からない日付は「くらい」のままで構いません。</li><li>下の<a class="term" href="../glossary/#term-prompt">プロンプト</a>の「メモ」を自分の内容に書き換えて、送ります。</li><li>表の「要確認」を、メールや履歴で確かめます。</li><li>日付を直したら、「表と文章を直して」と頼みます。</li><li>文章を読み、事実でない部分がないかを確かめてから送ります。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>時系列の表と、問い合わせ文を作る</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: ネット通販で買った商品の件で、お店に問い合わせます。下のメモは、思い出した順に書いたものです(店名と番号は架空です)。
+期待する動作: 1) 起きたことを日付順の表にする(列は「日付|起きたこと|手元の証拠」)。2) その表をもとに、お店への問い合わせ文を300字以内で作る。
+現状と課題: 順番がばらばらで、何をしてほしいのかが自分でもまとまっていません。希望は交換です。交換できないときは返金を相談したいです。
+条件:
+- メモにないことは足さない。
+- 日付があいまいな出来事は、推測で日付を決めず「要確認」にする。
+- 相手を責める言葉は使わず、事実と希望を分ける。
+- 最後に、送る前に自分で確かめることを3つ以内で挙げる。
+
+メモ:
+・電気ケトルのふたが閉まらない。箱を開けた日に気づいた。
+・注文したのは11月18日。注文番号 X-0000。
+・11月24日に届いた。
+・開けたのは届いた次の週の週末くらい。
+・12月1日に電話したけど混んでいてつながらなかった。
+・ふたの写真は撮ってある。注文確認メールもある。
+・箱はまだ捨てていない。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時に、上の依頼文(架空のメモ)を、Claudeの別の作業用の会話で1回だけ実行しました。毎回、同じ出力になるとは限りません。</p><figure class="fig fig-output"><figcaption>出力(表を箇条書きに直し、一部を省略して掲載)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>11月18日: 商品を注文した(注文番号 X-0000)/注文確認メール
+11月24日: 商品が届いた/メモに記載なし
+12月1日: 電話したが、つながらなかった/メモに記載なし
+要確認(届いた次の週の週末くらい): 箱を開け、ふたが閉まらないことに気づいた/ふたの写真、箱
+
+件名: 電気ケトルの交換のお願い(注文番号 X-0000)
+11月18日に注文し、11月24日に届いた電気ケトルについてご連絡します。
+箱を開けた日に、ふたが閉まらないことに気づきました。12月1日にお電話しましたが、混み合っていてつながりませんでした。
+交換をお願いいたします。交換が難しい場合は、返金についてご相談させてください。
+
+送る前に確かめること(抜粋): 「届いた次の週の週末」が12月5日・6日ごろを指すなら、12月1日の電話は開封より前になります。日付と用件を確認し、違っていれば電話の一文を削ってください。</code></pre></div></figure><p>11月24日は火曜日です。「次の週の週末」は12月5日・6日ごろになります。ただし、問い合わせ文の下書きには、電話の一文が残っていました。指摘を読まずに、文章だけをコピーしないでください。</p><figure class="fig fig-compare"><figcaption>図: 表の列は、この3つで足ります</figcaption><table><thead><tr><th scope="col">列</th><th scope="col">書くこと</th></tr></thead><tbody><tr><td>日付</td><td>分からないときは「要確認」</td></tr><tr><td>起きたこと</td><td>見たこと、したことだけ</td></tr><tr><td>手元の証拠</td><td>写真、メール、履歴。なければ「なし」</td></tr></tbody></table></figure></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 通販の不具合、予約の行き違い、請求内容の問い合わせなど、日付が大事な連絡。</li><li><strong>向かない場面</strong>: 高額な被害や、法律の判断が必要な争い。公的な相談窓口や専門家に相談してください。</li><li><strong>失敗例1: 記憶だけで日付を決める</strong>。通知メールや履歴で確かめます。</li><li><strong>失敗例2: 気持ちを全部入れる</strong>。文章が長くなります。困っていることは、一文にします。</li><li><strong>失敗例3: 希望を書かない</strong>。相手が次の対応を決めにくくなります。「交換」などを一文で書きます。</li><li><strong>失敗例4: 返品や交換の条件を見ずに送る</strong>。期限や方法は、お店の案内で確かめます。Claudeの文章は条件の代わりになりません。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>メモにないことが足されるとき</strong>: 「メモのどの行が根拠か、文ごとに示して」と頼みます。</li><li><strong>文章が長いとき</strong>: 「200字以内。経緯は表を添える」と条件を足します。</li><li><strong>丁寧すぎて要点がぼやけるとき</strong>: 「最初の一文に、希望を書いて」と頼みます。</li><li><strong>お店の入力欄に表が貼れないとき</strong>: 「表を1行1件の箇条書きにして」と頼みます。画面の表示は変わることがあります。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="beginner" data-purpose="write" data-features="chat" data-text="相手と目的を伝えて、メールの下書きを作る 「メールを書いて」だけで頼むと、ありきたりな文面になりがちです。相手、目的、言いたいこと、避けたいことを先に伝えて、下書きを作ってもらう方法をまとめました。 書く 基本のチャット"><a class="card-title" href="../tips/email-draft-with-purpose.html">相手と目的を伝えて、メールの下書きを作る</a><p class="card-sum">「メールを書いて」だけで頼むと、ありきたりな文面になりがちです。相手、目的、言いたいこと、避けたいことを先に伝えて、下書きを作ってもらう方法をまとめました。</p><p class="chips"><span class="chip lv-beginner">初心者向け</span><span class="chip">約10分</span><span class="chip">書く</span><span class="chip chip-f">基本のチャット</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener" target="_blank">Claude Platform Docs「Prompting best practices」(求める形式と条件をはっきり伝える、背景を添える、順序や抜けが大事なときは番号や箇条書きにする、という考え方の確認。2026年12月6日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/inquiry-message-draft.html" data-title="お店への問い合わせは、先に時系列の表を作る。日付の食い違いにも気づける | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Finquiry-message-draft.html&amp;text=%E3%81%8A%E5%BA%97%E3%81%B8%E3%81%AE%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E5%85%88%E3%81%AB%E6%99%82%E7%B3%BB%E5%88%97%E3%81%AE%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B%E3%80%82%E6%97%A5%E4%BB%98%E3%81%AE%E9%A3%9F%E3%81%84%E9%81%95%E3%81%84%E3%81%AB%E3%82%82%E6%B0%97%E3%81%A5%E3%81%91%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Finquiry-message-draft.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Finquiry-message-draft.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Finquiry-message-draft.html&amp;title=%E3%81%8A%E5%BA%97%E3%81%B8%E3%81%AE%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E5%85%88%E3%81%AB%E6%99%82%E7%B3%BB%E5%88%97%E3%81%AE%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B%E3%80%82%E6%97%A5%E4%BB%98%E3%81%AE%E9%A3%9F%E3%81%84%E9%81%95%E3%81%84%E3%81%AB%E3%82%82%E6%B0%97%E3%81%A5%E3%81%91%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
