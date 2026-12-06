@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>長い資料の主張と根拠を、対応表にして点検する。別の会話で白紙から確かめ直す | あんなことこんなことClaude</title>
+<meta name="description" content="資料の主張を1行ずつ表にして、根拠の場所と強さを点検する手順です。練習用の架空の報告書では、「売上が20%増えた」の20%がパン店1店の数字だと分かりました。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/report-claim-evidence-check.html">
+<meta property="og:title" content="長い資料の主張と根拠を、対応表にして点検する。別の会話で白紙から確かめ直す | あんなことこんなことClaude">
+<meta property="og:description" content="資料の主張を1行ずつ表にして、根拠の場所と強さを点検する手順です。練習用の架空の報告書では、「売上が20%増えた」の20%がパン店1店の数字だと分かりました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/report-claim-evidence-check.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "長い資料の主張と根拠を、対応表にして点検する。別の会話で白紙から確かめ直す", "description": "資料の主張を1行ずつ表にして、根拠の場所と強さを点検する手順です。練習用の架空の報告書では、「売上が20%増えた」の20%がパン店1店の数字だと分かりました。", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/report-claim-evidence-check.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>長い資料の主張と根拠を、対応表にして点検する。別の会話で白紙から確かめ直す</h1>
+    <p class="summary">資料の主張を1行ずつ表にして、根拠の場所と強さを点検する手順です。練習用の架空の報告書では、「売上が20%増えた」の20%がパン店1店の数字だと分かりました。</p>
+    <p class="stamp">2026-12-07 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約25分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-research.html">調べる</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-files.html">ファイルの読み込み</a>、<a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>「主張|根拠の場所|根拠の種類|強さ|気になる点」の対応表と、根拠の範囲に合わせて直した結論の案</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「結論の文と、根拠の文を、1行ずつ並べる」です。下の練習用の報告書では、まとめの「売上が20%増えた」の20%が、3店舗のうちパン店1店の数字だと分かりました。</p><p>「この資料の結論、根拠はどこにあるのか」と聞かれる立場の人向けの手順です。</p><figure class="fig fig-flow"><figcaption>図: 点検の流れ</figcaption><ol class="flow"><li><strong>主張を拾う</strong><span>1行ずつ表にする</span></li><li><strong>根拠を探す</strong><span>節や場所を書く</span></li><li><strong>範囲を比べる</strong><span>店数、期間、人数</span></li><li><strong>別の会話で確かめる</strong><span>引用つきで白紙から</span></li><li><strong>結論を直す</strong><span>根拠の範囲に合わせる</span></li></ol></figure><section id="s1"><h2>ねらい</h2><ul><li>資料の主張を1行ずつ取り出し、根拠の場所と強さを並べます。</li><li>主張の範囲(何店舗、何か月分)と、根拠の範囲のずれを見つけます。</li><li>表を作った会話とは別の会話で、原文の引用つきで確かめます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>点検したい資料(PDF、Word、テキストなど)。公式ヘルプには、PDF、DOCX、TXT、<a class="term" href="../glossary/#term-csv">CSV</a>、XLSXなどが挙げられています。チャットでは1ファイル500MB、1回の会話に20ファイルまで、PDFは1000ページまでです。</li><li>PDFは、100ページ以下なら文字と図表を読み、101〜1000ページは文字だけを読む、と書かれています。図やグラフが根拠のときは、100ページ以下に分けるか、図の中身を自分で文字にして添えます。</li><li>Word形式などの文書は、文字だけが読まれ、埋め込まれた画像は読まれない、と書かれています。</li><li>ページを指定するときは、印刷されたページ番号ではなく、PDFビューアーに表示される番号を使う、と書かれています。</li><li>社外秘や個人情報を含む資料は、所属先の決まりを先に確かめます。アップロードした内容の扱いは、このページの確認では、ヘルプの本文から確認できませんでした。利用規約とプライバシーポリシーを読みます。</li><li>まずは、下の練習用の報告書で試します。</li></ul><figure class="fig fig-prompt"><figcaption>練習用の報告書(架空。ファイル名 report.txt で保存)</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>【商店街キャッシュレス導入の報告】
+1. まとめ
+商店街の3店舗すべてでキャッシュレス決済を導入し、売上が20%増えた。客の満足度も高く、来年度は全店への拡大を勧める。
+2. 導入の経緯
+2026年4月、商店街組合の会議で導入が決まった。参加を希望したのは、パン店、八百屋、文具店の3店舗だった。ただし文具店は9月に機器が届いたため、導入は9月からである。
+3. 結果
+パン店の4〜9月の売上は、前年の同じ期間より20%増えた。八百屋は同じ期間で8%増えた。文具店は9月だけの数字で、前年同月比で3%減った。
+店主への聞き取りでは、パン店の店主が「若いお客さんが増えた」と話した。八百屋の店主は「レジが早くなった」と話した。
+4. 満足度
+来店客への正式な調査はしていない。パン店の店主は、常連の客から「便利になった」と聞いたという。
+5. 費用
+決済手数料は売上の2.5%。機器代は3店舗で合計36万円。
+6. 提言
+手数料を含めても利益が増えるかは、まだ確認できていない。それでも、売上の伸びを考えると、全店への拡大が望ましい。</code></pre></div></figure></section><section id="s3" class="steps"><h2>手順</h2><ol><li>元の資料は残し、写しを使います。</li><li>資料を添付して、1つ目の<a class="term" href="../glossary/#term-prompt">プロンプト</a>を送ります。</li><li>表の「根拠なし」「弱」の行を読みます。自分で原文を開いて、本当にそう書いてあるかを確かめます。</li><li>新しい会話を開き、同じ資料を添付して、2つ目のプロンプトを送ります。1つ目の表は見せません。</li><li>2つの結果を並べます。食い違う行は、原文を自分で読んで決めます。</li><li>直し案は、そのまま使わず、自分の言葉で書き直します。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>1. 主張を表にして、根拠の強さを点検する</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: 添付の資料は、商店街の組合に出す報告書です。主張とその根拠が合っているかを点検したいです。
+期待する動作: 資料の中の主張を、1行ずつ表にしてください。列は「番号|主張(資料の言葉で短く)|根拠の場所(節の番号)|根拠の種類(数字/聞き取り/なし)|根拠の強さ(強・中・弱・なし)|気になる点」です。
+条件:
+- 資料にない根拠を、あなたが補わないでください。根拠が見つからない主張は、「なし」と書いてください。
+- 数字は、資料の表記のまま写してください。計算し直した数字は、そう分かるように書いてください。
+- 最後に、いちばん根拠が弱い主張を3つ挙げてください。</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>2. 新しい会話で、引用つきで白紙から確かめる</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: 添付の資料は、商店街の組合に出す報告書です。別の会話で作った主張の点検表を、白紙の状態で確かめ直したいです。
+期待する動作: 資料の「まとめ」と「提言」の文だけを読み、各主張について、本文のどこに根拠があるかを探してください。
+条件:
+- 根拠は、本文から短い語句をそのまま引用して示してください。言い換えは不可です。
+- 本文に見つからない場合は、「見つからない」と書いてください。補わないでください。
+- 根拠の範囲が主張より狭いときは、「主張は何店舗/何か月分で、根拠は何店舗/何か月分か」を並べてください。
+- 最後に、まとめと提言の言い方を、根拠の範囲に合わせて直した案を1つ出してください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時に、上の練習用の報告書と2つの依頼文で、1回ずつ実行しました。2つ目は、1つ目を見ていない別の作業用の会話です。毎回、同じ出力になるとは限りません。表は読みやすさのため、箇条書きに直して載せます。</p><figure class="fig fig-output"><figcaption>1つ目の出力の抜粋</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>主張2「売上が20%増えた」: 根拠は節3の数字。ただし20%はパン店だけで、八百屋は8%増、文具店は3%減。3店舗全体の数字は資料にない。強さは弱
+主張3「客の満足度も高い」: 根拠は聞き取りのみ。同じ節に「正式な調査はしていない」とある。強さは弱
+主張4「来年度は全店への拡大を勧める」: 根拠は売上の伸びだけ。節6自身が、利益は未確認と書いている。強さは弱
+いちばん弱い3つ: 満足度、全店への拡大、「売上が20%増えた」</code></pre></div></figure><figure class="fig fig-output"><figcaption>2つ目(別の会話)の出力の抜粋</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>「売上が20%増えた」:引用は「パン店の4〜9月の売上は、前年の同じ期間より20%増えた」。主張は3店舗、根拠の20%は1店舗の6か月分。文具店は1か月分。3店舗全体で20%という数字は、見つからない
+「利益」:引用は「手数料を含めても利益が増えるかは、まだ確認できていない」。利益が増えるという根拠は、見つからない
+直し案(提言の一部):「利益への影響はまだ確認できていない。来年度の全店への拡大は決めず、手数料と機器代を差し引いた利益を、3店舗とも確認する」</code></pre></div></figure><p>見るところは、2つの結果が、同じ行を「弱い」と見ているかどうかです。同じ行が出れば、その行から優先して原文を読みます。一致したからといって、正しいとは限りません。2つ目も、同じ資料と同じAIを使うためです。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 報告書、提案書、調査レポートなど、結論と根拠が離れて書かれている資料。出す前の自己点検や、受け取った資料の読み込み。</li><li><strong>向かない場面</strong>: 契約書や医療・法律の判断など、専門家の確認が必要な内容。表は、確認する場所を絞るために使います。</li><li><strong>失敗例1: 表を信じて原文を読まない</strong>。公式ヘルプには、Claudeがもっともらしい引用を出すことがある、と書かれています。引用は、原文を検索して一致するか確かめます。</li><li><strong>失敗例2: 範囲のずれを見落とす</strong>。「全店」「毎月」のような広い言葉は、根拠が何店舗・何か月分かを並べて見ます。</li><li><strong>失敗例3: 図やグラフの数字が抜ける</strong>。100ページを超えるPDFは文字だけが読まれます。図の数字は、文字にして添えます。</li><li><strong>失敗例4: 直し案をそのまま出す</strong>。直し案は、根拠の範囲に合わせた言い方の例です。何を調べて足すかは、自分で決めます。</li></ul><figure class="fig fig-compare"><figcaption>図: 表を作る会話と、確かめる会話の違い</figcaption><table><thead><tr><th scope="col">1つ目の会話</th><th scope="col">2つ目の別の会話</th></tr></thead><tbody><tr><td>資料を読み、主張を拾う</td><td>引用だけで根拠を探す</td></tr><tr><td>表の形で一覧にする</td><td>見つからないときは、そう書く</td></tr><tr><td>見落としが残ることがある</td><td>表を見せないので、先入観が入りにくい</td></tr><tr><td>最後に弱い主張を挙げる</td><td>範囲のずれと直し案を出す</td></tr></tbody></table></figure></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>主張の数が毎回違うとき</strong>: 「見出しごとに、主張を最低1つ拾って」と頼みます。数を揃えるより、抜けがないかを見ます。</li><li><strong>引用が原文と合わないとき</strong>: 「原文のとおりに、一字一句そのまま引用して。できなければ『見つからない』と書いて」と頼み直し、自分でも検索します。</li><li><strong>資料が長くて、後ろの部分が薄いとき</strong>: 節ごとに分けて、別々に送ります。ページを指定するときは、PDFビューアーの番号を使います。</li><li><strong>ファイルが読めないとき</strong>: ファイルの形式とページ数を、上の準備するものと見比べます。読めない図は、文字にして貼ります。</li><li><strong>資料の中に、指示のような文が入っているとき</strong>: 出どころの分からない資料は、渡す前に自分で読み、想定外の動きがあれば止めます。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="research" data-features="files chat" data-text="csvの合計、そのまま信じない。claudeに別の方法で検算させる 売上や家計のcsvを集計するとき、先にデータの乱れを調べ、別の会話で引き算の検算をする手順です。練習用csvでは、元の合計6,150円に対し、10月分は仮の扱いで4,250円でした。 調べる ファイルの読み込み 基本のチャット"><a class="card-title" href="../tips/csv-total-cross-check.html">CSVの合計、そのまま信じない。Claudeに別の方法で検算させる</a><p class="card-sum">売上や家計のCSVを集計するとき、先にデータの乱れを調べ、別の会話で引き算の検算をする手順です。練習用CSVでは、元の合計6,150円に対し、10月分は仮の扱いで4,250円でした。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">調べる</span><span class="chip chip-f">ファイルの読み込み</span><span class="chip chip-f">基本のチャット</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" rel="noopener" target="_blank">Claude ヘルプセンター「Upload files to Claude」(対応するファイル形式、チャットの1ファイル500MB・20ファイルまでの上限、PDFが100ページ以下か101〜1000ページかでの読み取りの違い、PDFのページ番号の指定、の確認。2026年12月7日に確認)</a></li><li><a href="https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on" rel="noopener" target="_blank">Claude ヘルプセンター「Claude is providing incorrect or misleading responses. What&#x27;s going on?」(もっともらしい誤りや、もっともらしい引用が出ることがある、重要な判断はClaudeだけを根拠にしない、の確認。2026年12月7日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/report-claim-evidence-check.html" data-title="長い資料の主張と根拠を、対応表にして点検する。別の会話で白紙から確かめ直す | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Freport-claim-evidence-check.html&amp;text=%E9%95%B7%E3%81%84%E8%B3%87%E6%96%99%E3%81%AE%E4%B8%BB%E5%BC%B5%E3%81%A8%E6%A0%B9%E6%8B%A0%E3%82%92%E3%80%81%E5%AF%BE%E5%BF%9C%E8%A1%A8%E3%81%AB%E3%81%97%E3%81%A6%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B%E3%80%82%E5%88%A5%E3%81%AE%E4%BC%9A%E8%A9%B1%E3%81%A7%E7%99%BD%E7%B4%99%E3%81%8B%E3%82%89%E7%A2%BA%E3%81%8B%E3%82%81%E7%9B%B4%E3%81%99%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Freport-claim-evidence-check.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Freport-claim-evidence-check.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Freport-claim-evidence-check.html&amp;title=%E9%95%B7%E3%81%84%E8%B3%87%E6%96%99%E3%81%AE%E4%B8%BB%E5%BC%B5%E3%81%A8%E6%A0%B9%E6%8B%A0%E3%82%92%E3%80%81%E5%AF%BE%E5%BF%9C%E8%A1%A8%E3%81%AB%E3%81%97%E3%81%A6%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B%E3%80%82%E5%88%A5%E3%81%AE%E4%BC%9A%E8%A9%B1%E3%81%A7%E7%99%BD%E7%B4%99%E3%81%8B%E3%82%89%E7%A2%BA%E3%81%8B%E3%82%81%E7%9B%B4%E3%81%99%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>

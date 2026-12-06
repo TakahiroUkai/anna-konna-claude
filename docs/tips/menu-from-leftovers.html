@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>冷蔵庫の残りで、3日分の夕食と買い足しを決める。期限が近い食材を先に使う | あんなことこんなことClaude</title>
+<meta name="description" content="手元の食材と条件をClaudeに渡し、期限が近いものから使う献立を表にしてもらう方法です。架空の例では、豆腐を1日目に使い切る案と、鶏肉の解凍の段取りまで出ました。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/menu-from-leftovers.html">
+<meta property="og:title" content="冷蔵庫の残りで、3日分の夕食と買い足しを決める。期限が近い食材を先に使う | あんなことこんなことClaude">
+<meta property="og:description" content="手元の食材と条件をClaudeに渡し、期限が近いものから使う献立を表にしてもらう方法です。架空の例では、豆腐を1日目に使い切る案と、鶏肉の解凍の段取りまで出ました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/menu-from-leftovers.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "冷蔵庫の残りで、3日分の夕食と買い足しを決める。期限が近い食材を先に使う", "description": "手元の食材と条件をClaudeに渡し、期限が近いものから使う献立を表にしてもらう方法です。架空の例では、豆腐を1日目に使い切る案と、鶏肉の解凍の段取りまで出ました。", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/menu-from-leftovers.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>冷蔵庫の残りで、3日分の夕食と買い足しを決める。期限が近い食材を先に使う</h1>
+    <p class="summary">手元の食材と条件をClaudeに渡し、期限が近いものから使う献立を表にしてもらう方法です。架空の例では、豆腐を1日目に使い切る案と、鶏肉の解凍の段取りまで出ました。</p>
+    <p class="stamp">2026-12-07 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約10分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-organize.html">整理する</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>「日|献立|使う食材|時間」の3日分の表と、買い足すものの候補3つ</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「食材の名前だけでなく、期限・人数・調理の条件まで渡すと、そのまま使える表が返る」です。下の例では、3日分の表と、買い足す候補が3つ出ました。</p><p>「買い物に行く前に、あるもので回したい」と考えている人向けの手順です。</p><figure class="fig fig-flow"><figcaption>図: 冷蔵庫から、3日分の献立まで</figcaption><ol class="flow"><li><strong>食材を書く</strong><span>名前、量の目安、期限</span></li><li><strong>条件を書く</strong><span>人数、時間、道具、苦手なもの</span></li><li><strong>表で頼む</strong><span>日・献立・食材・時間</span></li><li><strong>読んで直す</strong><span>苦手、段取り、量を確かめる</span></li><li><strong>買い足しを決める</strong><span>最大3つに絞る</span></li></ol></figure><section id="s1"><h2>ねらい</h2><ul><li>期限が近い食材を、先に使う順番を決めます。</li><li>同じ食材が続かないように、3日分をまとめて考えます。</li><li>買い物に行く前に、足りないものを最小限にします。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>冷蔵庫と台所にある食材の一覧。名前と、量の目安と、期限が近いものの印を書きます。</li><li>条件のメモ。人数、1回の調理時間、使える道具、苦手な味やアレルギーの有無。</li><li>アレルギーや持病の食事制限がある人は、その条件を必ず書き、出た案を自分で確かめます。Claudeの案を、安全の保証としては使いません。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><ol><li>食材を、メモ帳に書き出します。</li><li>下の<a class="term" href="../glossary/#term-prompt">プロンプト</a>の( )の部分を、自分の食材と条件に書き換えます。</li><li>Claudeに送り、表を読みます。</li><li>苦手なものや、手間がかかりすぎるものがあれば、「2日目を、もっと簡単に」のように1か所だけ直してもらいます。</li><li>買い足しの候補を見て、本当に必要なものだけを買い物のメモにします。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>3日分の夕食と、買い足しを決める</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: 2人暮らしです。明日から3日分の夕食を、買い物に行かずに決めたいです。
+冷蔵庫と台所にあるもの(分量は目安):
+- 鶏むね肉 300g(冷凍) / 卵 4個 / キャベツ 1/4個 / にんじん 1本 / 玉ねぎ 2個 / 豆腐 1丁(あと2日が期限)
+- 冷凍うどん 2玉 / 米(十分) / ツナ缶 2つ / 牛乳 少し
+- 調味料はしょうゆ、みりん、味噌、塩、こしょう、油、小麦粉、片栗粉
+条件: 調理は1回30分以内。フライパンと鍋だけ。辛いものは苦手。
+期待する動作: 3日分の夕食の案を表(日|献立|使う食材|時間)にしてください。そのあと、足りなくて買い足すとよいものを最大3つ、理由つきで挙げてください。
+現状と課題: 豆腐の期限が近いので先に使いたいです。同じ食材が続きすぎないようにしてください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時に、上のプロンプトを、そのまま1回実行しました。毎回、同じ出力になるとは限りません。表は読みやすさのため、箇条書きに直して載せます。</p><figure class="fig fig-output"><figcaption>出力の抜粋</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>1日目:豆腐と玉ねぎの味噌汁、豆腐入りふわふわ卵とじ丼(約20分)。豆腐1丁、卵2個、玉ねぎ1個を使う
+2日目:鶏むね肉の照り焼き(片栗粉をまぶして柔らかく)、キャベツとにんじんの塩炒め(約25分)。鶏は前日に冷蔵庫で解凍
+3日目:ツナと野菜の煮込みうどん(牛乳と味噌)、卵焼き(約20分)
+買い足し:小ねぎ(彩りと香り)、乾燥わかめか海苔(日持ちして味噌汁やうどんに足せる)、冷凍の青菜かもやし(根菜とキャベツ中心なので)</code></pre></div></figure><p>見るところは3つです。豆腐を1日目に使い切る順番になっています。冷凍の鶏肉に「前日に解凍」という段取りが付いています。買い足しが、野菜の色や食感の足りなさという理由つきです。</p><p>一方で、1日目の補足には「豆腐1丁」と「半丁ずつ」という書き方が混ざっていました。量は自分で確かめます。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 数日分の食材が手元にあり、買い物前に整理したいとき。</li><li><strong>向かない場面</strong>: アレルギーや治療中の食事制限があるとき。出た案を、医師や栄養士の指示と照らして自分で確かめます。</li><li><strong>失敗例1: 期限を書かない</strong>。どれを先に使うかが決まりません。期限が近いものに印を付けます。</li><li><strong>失敗例2: 分量を書かない</strong>。量が足りない献立が出ることがあります。「300g」「1/4個」のように目安を書きます。</li><li><strong>失敗例3: 出た量をそのまま信じる</strong>。例のように、量の書き方が揺れることがあります。作る前に、冷蔵庫の中身と見比べます。</li><li><strong>失敗例4: 買い足しが多くなる</strong>。「最大3つ」のように数を限ります。</li></ul><figure class="fig fig-compare"><figcaption>図: 書く情報の違いと、返ってくる案</figcaption><table><thead><tr><th scope="col">食材の名前だけ</th><th scope="col">期限・量・条件も書く</th></tr></thead><tbody><tr><td>どの順番で使うか決まらない</td><td>期限が近いものから使う案になる</td></tr><tr><td>同じ食材が続くことがある</td><td>3日分をまとめて組み立てる</td></tr><tr><td>調理が重い日が出ることがある</td><td>時間と道具の条件に合わせやすい</td></tr></tbody></table></figure></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>辛いものや苦手なものが出たとき</strong>: 「辛い味付けは除いて、2日目だけ作り直して」と、1日分だけ頼み直します。</li><li><strong>30分を超えそうなとき</strong>: 「下ごしらえを前日に回してよい」と条件を足します。</li><li><strong>同じ食材が続くとき</strong>: 「卵は3日間で2個まで」のように、数で制限します。</li><li><strong>買い足しが多いとき</strong>: 「買い足しなしの案と、1つ買う案を並べて」と頼みます。</li><li><strong>もっともらしい誤りが出たとき</strong>: 公式ヘルプには、Claudeがもっともらしい誤りを出すことがある、と書かれています。加熱の時間や保存の目安は、食材の袋や公式の情報で確かめます。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="beginner" data-purpose="organize" data-features="chat" data-text="やることの山から、今日の予定を組む 頭の中のやることを、時間・優先度・使える時間と一緒に貼り、今日の予定表にしてもらいます。入りきらない分は「あとに回す」と分けて出してもらうのがコツです。 整理する 基本のチャット"><a class="card-title" href="../tips/daily-plan-from-todo.html">やることの山から、今日の予定を組む</a><p class="card-sum">頭の中のやることを、時間・優先度・使える時間と一緒に貼り、今日の予定表にしてもらいます。入りきらない分は「あとに回す」と分けて出してもらうのがコツです。</p><p class="chips"><span class="chip lv-beginner">初心者向け</span><span class="chip">約15分</span><span class="chip">整理する</span><span class="chip chip-f">基本のチャット</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer" rel="noopener" target="_blank">Claude ヘルプセンター「My prompt isn&#x27;t giving me a helpful answer.」(依頼を短く明確に書く、背景をできるだけ添える、複雑な頼みを段階に分ける、返事を見て追加で指示する、の確認。2026年12月7日に確認)</a></li><li><a href="https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on" rel="noopener" target="_blank">Claude ヘルプセンター「Claude is providing incorrect or misleading responses. What&#x27;s going on?」(もっともらしい誤りが出ることがある、重要な判断はClaudeだけを根拠にしない、の確認。2026年12月7日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/menu-from-leftovers.html" data-title="冷蔵庫の残りで、3日分の夕食と買い足しを決める。期限が近い食材を先に使う | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmenu-from-leftovers.html&amp;text=%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E6%AE%8B%E3%82%8A%E3%81%A7%E3%80%813%E6%97%A5%E5%88%86%E3%81%AE%E5%A4%95%E9%A3%9F%E3%81%A8%E8%B2%B7%E3%81%84%E8%B6%B3%E3%81%97%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B%E3%80%82%E6%9C%9F%E9%99%90%E3%81%8C%E8%BF%91%E3%81%84%E9%A3%9F%E6%9D%90%E3%82%92%E5%85%88%E3%81%AB%E4%BD%BF%E3%81%86%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmenu-from-leftovers.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmenu-from-leftovers.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fmenu-from-leftovers.html&amp;title=%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E6%AE%8B%E3%82%8A%E3%81%A7%E3%80%813%E6%97%A5%E5%88%86%E3%81%AE%E5%A4%95%E9%A3%9F%E3%81%A8%E8%B2%B7%E3%81%84%E8%B6%B3%E3%81%97%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B%E3%80%82%E6%9C%9F%E9%99%90%E3%81%8C%E8%BF%91%E3%81%84%E9%A3%9F%E6%9D%90%E3%82%92%E5%85%88%E3%81%AB%E4%BD%BF%E3%81%86%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
