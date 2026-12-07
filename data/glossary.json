@@ -1161,5 +1161,35 @@
   "link": [
    "呼び出し元"
   ]
+ },
+ {
+  "id": "hash-value",
+  "term": "ハッシュ値",
+  "reading": "はっしゅち",
+  "category": "ファイル",
+  "explain": "ファイルの中身から計算する、短い指紋のような値。中身が同じなら同じ値になり、少しでも変わると別の値になります。",
+  "link": [
+   "ハッシュ値"
+  ]
+ },
+ {
+  "id": "powershell",
+  "term": "PowerShell(パワーシェル)",
+  "reading": "ぱわーしぇる",
+  "category": "道具",
+  "explain": "Windowsで使える、文字の命令でパソコンを操作する道具です。",
+  "link": [
+   "PowerShell"
+  ]
+ },
+ {
+  "id": "auto-reload",
+  "term": "自動チャージ(auto-reload)",
+  "reading": "じどうちゃーじ",
+  "category": "Claudeの機能",
+  "explain": "追加クレジットの残高が決めた額を下回ると、自動で買い足す設定です。",
+  "link": [
+   "自動チャージ"
+  ]
  }
 ]
