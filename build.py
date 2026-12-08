@@ -404,10 +404,20 @@ def tag_url(kind, tid, root):
     return f"{root}tags/{kind}-{tid}.html"
 
 
+# キーワード検索で、日常の言い方でも見つかるようにする(左の語がカードにあれば、右の語でも当たる)
+SEARCH_ALIASES = [
+    (("sheets", "csv"), "excel エクセル 表計算 スプレッドシート"),
+    (("powerpoint",), "パワポ パワーポイント"),
+    (("クイズ",), "勉強 試験"),
+]
+
+
 def card(t, root):
     """活用方法のカード(一覧用)。"""
     feats = " ".join(t["features"])
     text = " ".join([t["title"], t["summary"], PURPOSES[t["purpose"]]["name"]] + [FEATURES[f]["name"] for f in t["features"]])
+    low = text.lower()
+    text = " ".join([text] + [words for keys, words in SEARCH_ALIASES if any(k in low for k in keys)])
     chips = (
         level_chip(t["level"])
         + f'<span class="chip">約{t["minutes"]}分</span>'
@@ -492,7 +502,11 @@ def layout(title, desc, body, root, path, article=None, full_title=None):
 <meta property="og:url" content="{esc(canon)}">
 <meta property="og:site_name" content="{esc(name)}">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{esc(CONFIG["base_url"])}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(name)}">
+<meta name="twitter:card" content="summary_large_image">
 {meta_extra}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
