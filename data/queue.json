@@ -887,5 +887,98 @@
       "cowork",
       "files"
     ]
+  },
+  {
+    "slug": "decline-reply-three-levels",
+    "title": "断りの返事を、3段階の強さで下書きする",
+    "level": "beginner",
+    "purpose": "write",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "survey-free-text-classify",
+    "title": "アンケートの自由回答を、番号つきで分類して件数を確かめる",
+    "level": "intermediate",
+    "purpose": "organize",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "deadline-backward-plan",
+    "title": "締め切りから逆算して、段取りの表を作る",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "document-version-compare",
+    "title": "文書の新旧2版の変更点を表にして、抜けを確かめる",
+    "level": "intermediate",
+    "purpose": "research",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "interview-practice",
+    "title": "面接の練習相手になってもらい、答えを振り返る",
+    "level": "beginner",
+    "purpose": "learn",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "anonymize-before-share",
+    "title": "個人情報を置き換えてから渡し、戻し忘れを確かめる",
+    "level": "intermediate",
+    "purpose": "organize",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "handwritten-memo-to-text",
+    "title": "手書きメモの写真を、文字にして確かめる",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "files"
+    ]
+  },
+  {
+    "slug": "claude-code-test-first",
+    "title": "直す前に、失敗するテストを作ってもらう",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "claude-code"
+    ]
+  },
+  {
+    "slug": "speech-outline",
+    "title": "短いあいさつを、時間に合わせて組み立てる",
+    "level": "beginner",
+    "purpose": "write",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "claude-code-branch-undo",
+    "title": "Claude Codeの変更を、枝分けして戻せるようにする",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "claude-code"
+    ]
   }
 ]

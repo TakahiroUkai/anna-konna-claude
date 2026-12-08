@@ -1191,5 +1191,25 @@
   "link": [
    "自動チャージ"
   ]
+ },
+ {
+  "id": "cryptanalysis",
+  "term": "暗号解読(cryptanalysis)",
+  "reading": "あんごうかいどく",
+  "category": "セキュリティ",
+  "explain": "暗号の弱点を調べて、鍵を持たずに中身を読めるようにする方法の研究です。",
+  "link": [
+   "暗号解読"
+  ]
+ },
+ {
+  "id": "usage-policy",
+  "term": "利用ポリシー(Usage Policy)",
+  "reading": "りようぽりしー",
+  "category": "基本用語",
+  "explain": "サービスで、してよい使い方と、してはいけない使い方を定めた決まりです。",
+  "link": [
+   "利用ポリシー"
+  ]
  }
 ]
