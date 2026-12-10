@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>文書の新旧2版を比べて、変更点を表にする。「変わっていない」と「確かめられなかった」も出す | あんなことこんなことClaude</title>
+<meta name="description" content="規約や案内の新旧2版を渡して、変更点を表にしてもらう手順です。変更だけでなく、「変わっていない項目」と「読み取れなかった箇所」も出してもらい、抜けを自分で確かめます。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/document-version-compare.html">
+<meta property="og:title" content="文書の新旧2版を比べて、変更点を表にする。「変わっていない」と「確かめられなかった」も出す | あんなことこんなことClaude">
+<meta property="og:description" content="規約や案内の新旧2版を渡して、変更点を表にしてもらう手順です。変更だけでなく、「変わっていない項目」と「読み取れなかった箇所」も出してもらい、抜けを自分で確かめます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/document-version-compare.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "文書の新旧2版を比べて、変更点を表にする。「変わっていない」と「確かめられなかった」も出す", "description": "規約や案内の新旧2版を渡して、変更点を表にしてもらう手順です。変更だけでなく、「変わっていない項目」と「読み取れなかった箇所」も出してもらい、抜けを自分で確かめます。", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/document-version-compare.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>文書の新旧2版を比べて、変更点を表にする。「変わっていない」と「確かめられなかった」も出す</h1>
+    <p class="summary">規約や案内の新旧2版を渡して、変更点を表にしてもらう手順です。変更だけでなく、「変わっていない項目」と「読み取れなかった箇所」も出してもらい、抜けを自分で確かめます。</p>
+    <p class="stamp">2026-12-11 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約25分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-research.html">調べる</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-files.html">ファイルの読み込み</a>、<a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>「項目|旧|新|変わり方」の変更表と、変わっていない項目、確かめられなかった箇所の一覧</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「変わった所だけでなく、変わっていない所と、確かめられなかった所も出してもらう」です。変更だけの表は、抜けがあっても気づけません。3つに分けると、自分が見直す範囲が決まります。</p><p>利用規約や社内の案内が改定されて、「どこが変わったのか」を調べる人向けです。</p><figure class="fig fig-compare"><figcaption>図: 変更点だけを出すときと、3つに分けて出すとき</figcaption><table><thead><tr><th scope="col">変更点だけを出すとき</th><th scope="col">3つに分けて出すとき</th></tr></thead><tbody><tr><td>抜けがあっても、気づけない</td><td>「変わっていない項目」と照らして、抜けに気づける</td></tr><tr><td>読み取れなかった箇所が、隠れる</td><td>「確かめられなかった箇所」が、一覧に残る</td></tr><tr><td>全部を、自分で読み直す</td><td>自分が読み直す箇所が、絞れる</td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>旧版と新版を並べて、項目ごとに、変わった点を表にします。</li><li>変わっていない項目も出してもらい、数のつじつまを合わせます。</li><li>読み取れなかった箇所を、推測で埋めずに、一覧にしてもらいます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>旧版と新版の2つの文書。貼り付けるか、ファイルとして添付します。</li><li>公式のヘルプには、PDF、DOCX、TXT、HTMLなどを添付できること、1つのチャットに最大20ファイルまで添付できることが書かれています。上限は、組織の設定などで変わることもあるため、自分の画面で確かめます。</li><li>PDFが100ページ以下なら、文字に加えて図や表も読む、と公式のヘルプに書かれています。101〜1000ページはテキストのみです。PDF以外の文書は、テキストだけが取り出され、文書の中に埋め込まれた画像は読めない、とも書かれています。</li><li>個人情報、取引先の名前、社外秘の部分は、渡す前に消すか、置き換えます。所属先の決まりも確かめます。</li><li>画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 新旧の比較を、確かめるまで</figcaption><ol class="flow"><li><strong>2つを渡す</strong><span>旧版と新版に、名前をつける</span></li><li><strong>3つに分けて出す</strong><span>変更、変更なし、確かめられない</span></li><li><strong>数を合わせる</strong><span>項目の数が、旧版と新版で合うか</span></li><li><strong>原文で確かめる</strong><span>大事な変更は、自分で原文を開く</span></li></ol></figure><ol><li>旧版と新版を添付します。ファイル名に「旧」「新」と入れておくと、取り違えが減ります。</li><li>次の<a class="term" href="../glossary/#term-prompt">プロンプト</a>を送ります。</li><li>表の「項目の数」を見ます。旧版と新版の項目数が、変更・変更なし・追加・削除の合計と合っているかを確かめます。</li><li>「確かめられなかった箇所」を、自分で原文を開いて読みます。</li><li>金額、期限、解約の条件のような、お金や権利に関わる変更は、必ず自分で原文と見比べます。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>新旧2版の変更点を、3つに分けて出す</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>背景: 私は(貸し会議室を借りる側の担当者)です。添付した「旧」(2026年版の利用案内)と「新」(2027年版の利用案内)を比べたいです。
+期待する動作: 次の3つの表を作ってください。
+1. 変更の表: 項目|旧|新|変わり方(追加・削除・数字の変更・言い回しだけの変更、のどれか)
+2. 変わっていない項目の一覧
+3. 確かめられなかった箇所の一覧(読み取れなかった、旧と新で項目の対応が付けられなかった、など。理由も1行で)
+条件: 旧と新に書いていないことは、推測で足さないでください。数字は、原文のまま書き写してください。最後に、旧の項目数、新の項目数、表の合計が合っているかを書いてください。合わないときは、合わないと書いてください。</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>変更が、自分にどう関わるかを整理する</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>上の変更の表のうち、(私が会議室を使う月に1回の定例会)に関わるものだけを選び、「関わる理由」「自分が先にやること」を1行ずつ書いてください。関わるかどうか判断できないものは、「要確認」としてください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>このページの作成時に、架空の貸し会議室の利用案内(旧と新、各5項目前後の短い文章)を作り、上のプロンプトで、Claudeに1回比べさせた結果の抜粋です。旧版には「利用時間9時〜21時、1時間2,000円、キャンセルは3日前まで無料(以降は50%)、水とお茶のみ可、退室は30分以内」と書き、新版は「9時〜20時、1時間2,200円、7日前まで無料(以降50%、前日と当日は100%)、水とお茶のみ可、退室は15分以内、ごみは持ち帰る」としました。毎回、同じ出力になるとは限りません。</p><figure class="fig fig-output"><figcaption>1. 変更の表</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>| 項目 | 旧 | 新 | 変わり方 |
+|---|---|---|---|
+| 利用時間 | 9時から21時まで | 9時から20時まで | 数字の変更 |
+| 料金 | 1時間2,000円(税込) | 1時間2,200円(税込) | 数字の変更 |
+| キャンセル | 3日前まで無料。以降は50% | 7日前まで無料。以降は50%。前日と当日は100% | 数字の変更と追加 |
+| 退室 | 利用後30分以内 | 利用後15分以内 | 数字の変更 |
+| ごみ | 記載なし | 利用者が持ち帰る | 追加 |</code></pre></div></figure><figure class="fig fig-output"><figcaption>2. 変わっていない項目 / 3. 確かめられなかった箇所</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>変わっていない項目: 飲食(水とお茶のみ可)
+確かめられなかった箇所: なし
+項目数の確認: 旧5項目、新6項目。変更4+変更なし1+追加1=6で、新の項目数と合っています(旧5項目は、変更4+変更なし1)。</code></pre></div></figure></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 規約、料金表、社内の規程、契約書の案の改定。2つの版の項目が、ほぼ同じ並びのとき。</li><li><strong>向かない場面</strong>: 契約の可否や、法的な有効性の判断。この手順は、変わった所を探す補助です。判断は、担当者や専門家に相談します。</li><li><strong>失敗例1: 数字の取り違え</strong>。「3日前」と「7日前」のような数字は、取り違えが起きたときの影響が大きいです。表の数字は、原文と見比べます。</li><li><strong>失敗例2: 項目の対応づけの間違い</strong>。旧の「退室」と新の「ごみ」を、同じ項目と見てしまうことがあります。項目数の確認で、数が合わないときに気づけます。</li><li><strong>失敗例3: 画像の中の文字が読まれない</strong>。PDF以外の文書では、画像として埋め込まれた表が読まれません。表が画像のときは、画像を別に添付するか、自分で見ます。</li><li><strong>失敗例4: 旧と新の取り違え</strong>。ファイル名に「旧」「新」を入れ、表の見出しで、どちらがどちらかを確かめます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><strong>項目数が合わないとき</strong>: 「合わない項目を、旧の何番、新の何番と対応づけたか、全部書いてください」と頼みます。</li><li><strong>「確かめられなかった箇所」が多いとき</strong>: 文書が長いか、画像が多い可能性があります。章ごとに分けて渡します。公式のヘルプも、大きい文書は小さく分けることを勧めています。</li><li><strong>言い回しだけの変更が、多すぎるとき</strong>: 「言い回しだけの変更は、1行にまとめてください」と頼みます。意味が変わっていないかは、自分で読んで確かめます。</li><li><strong>安全面で迷うとき</strong>: 外部に出せない文書は、その部分を消すか、置き換えた版で試します。迷うときは、使う前に、所属先の担当者に聞きます。</li></ul><p>画面の表示は変わることがあります。</p></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="organize" data-features="files projects" data-text="大きな資料を、上限に合わせて分けて渡し、抜けを確かめる pdfなどの大きな資料をclaudeに渡すとき、公式のヘルプで確かめられた上限(ファイルの大きさ、枚数、ページ数、図表の読み取り)に合わせて分け、渡したあとに抜けがないかを確かめる手順です。 整理する ファイルの読み込み projects"><a class="card-title" href="../tips/upload-limits-split-files.html">大きな資料を、上限に合わせて分けて渡し、抜けを確かめる</a><p class="card-sum">PDFなどの大きな資料をClaudeに渡すとき、公式のヘルプで確かめられた上限(ファイルの大きさ、枚数、ページ数、図表の読み取り)に合わせて分け、渡したあとに抜けがないかを確かめる手順です。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">整理する</span><span class="chip chip-f">ファイルの読み込み</span><span class="chip chip-f">Projects</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" rel="noopener" target="_blank">Claude ヘルプセンター「Upload files to Claude」(添付できる形式、1つのチャットの最大20ファイル、PDFの100ページ以下は図や表も、101〜1000ページはテキストのみ、PDF以外の文書はテキストのみ抽出、大きい文書は分けること、の確認。2026年12月11日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/document-version-compare.html" data-title="文書の新旧2版を比べて、変更点を表にする。「変わっていない」と「確かめられなかった」も出す | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdocument-version-compare.html&amp;text=%E6%96%87%E6%9B%B8%E3%81%AE%E6%96%B0%E6%97%A72%E7%89%88%E3%82%92%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E5%A4%89%E6%9B%B4%E7%82%B9%E3%82%92%E8%A1%A8%E3%81%AB%E3%81%99%E3%82%8B%E3%80%82%E3%80%8C%E5%A4%89%E3%82%8F%E3%81%A3%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E3%80%8D%E3%81%A8%E3%80%8C%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%89%E3%82%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%80%8D%E3%82%82%E5%87%BA%E3%81%99%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdocument-version-compare.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdocument-version-compare.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fdocument-version-compare.html&amp;title=%E6%96%87%E6%9B%B8%E3%81%AE%E6%96%B0%E6%97%A72%E7%89%88%E3%82%92%E6%AF%94%E3%81%B9%E3%81%A6%E3%80%81%E5%A4%89%E6%9B%B4%E7%82%B9%E3%82%92%E8%A1%A8%E3%81%AB%E3%81%99%E3%82%8B%E3%80%82%E3%80%8C%E5%A4%89%E3%82%8F%E3%81%A3%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E3%80%8D%E3%81%A8%E3%80%8C%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%89%E3%82%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%80%8D%E3%82%82%E5%87%BA%E3%81%99%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
