@@ -1,7 +1,7 @@
 ---
-title: Message Batchsの処理が、APIの「スパン」として記録されるように(開発者向け)
+title: Message Batchesの処理が、APIの「スパン」として記録されるように(開発者向け)
 date: 2026-12-10
-summary: 2026年12月10日、開発者向けのClaude Platformで、Message Batchsの各リクエストの処理が「スパン」(処理の記録)として出力されるようになりました。claude.aiの画面で試せる話ではありません。
+summary: 2026年12月10日、開発者向けのClaude Platformで、Message Batchesの各リクエストの処理が「スパン」(処理の記録)として出力されるようになりました。claude.aiの画面で試せる話ではありません。
 features:
 added: 2026-12-12
 updated: 2026-12-12
