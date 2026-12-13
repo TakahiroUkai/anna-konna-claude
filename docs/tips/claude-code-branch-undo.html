@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>Claude Codeで2案を試すなら、会話は/branch、ファイルはgitで分ける | あんなことこんなことClaude</title>
+<meta name="description" content="/branchが分けるのは会話の記録です。試す前に戻せる状態を確かめ、案はgitのブランチに分け、/rewindで戻らないものを先に洗い出します。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-branch-undo.html">
+<meta property="og:title" content="Claude Codeで2案を試すなら、会話は/branch、ファイルはgitで分ける | あんなことこんなことClaude">
+<meta property="og:description" content="/branchが分けるのは会話の記録です。試す前に戻せる状態を確かめ、案はgitのブランチに分け、/rewindで戻らないものを先に洗い出します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-branch-undo.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで2案を試すなら、会話は/branch、ファイルはgitで分ける", "description": "/branchが分けるのは会話の記録です。試す前に戻せる状態を確かめ、案はgitのブランチに分け、/rewindで戻らないものを先に洗い出します。", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-branch-undo.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>Claude Codeで2案を試すなら、会話は/branch、ファイルはgitで分ける</h1>
+    <p class="summary">/branchが分けるのは会話の記録です。試す前に戻せる状態を確かめ、案はgitのブランチに分け、/rewindで戻らないものを先に洗い出します。</p>
+    <p class="stamp">2026-12-14 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約25分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-build.html">作る</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-claude-code.html">Claude Code</a></td></tr><tr><th scope="row">作れるもの</th><td>元の状態を残したまま2つの直し方を比べ、選んだ方だけを取り込める手順</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「会話は/branchで分け、ファイルはgitで分ける」です。/branchがコピーするのは、会話の記録です。ファイルが別々になるとは、公式の説明に書かれていません。</p><p>「別の直し方も試したい。でも、今の状態は壊したくない」という人向けです。gitは、ファイルの変更の履歴を残す道具です。</p><figure class="fig fig-compare"><figcaption>図: 何を分ける・戻すのか</figcaption><table><thead><tr><th scope="col">やりたいこと</th><th scope="col">使う方法と対象</th></tr></thead><tbody><tr><td>会話を分ける</td><td>/branch。会話の記録を新しい会話にコピー。元の会話は残る</td></tr><tr><td>前の時点に戻す</td><td>/rewind。会話と、編集ツールで変えたファイル(片方だけも可)</td></tr><tr><td>案を分けて残す</td><td>gitの<a class="term" href="../glossary/#term-branch">ブランチ</a>。<a class="term" href="../glossary/#term-commit">コミット</a>した内容を案ごとに残す</td></tr><tr><td>同時に進める</td><td>git <a class="term" href="../glossary/#term-worktree">worktree</a>。作業フォルダを別に作る</td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>試す前の状態に、確実に戻れるようにします。</li><li>2つの案を混ぜずに比べます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li><a class="term" href="../glossary/#term-claude-code">Claude Code</a>を使える環境と、<a class="term" href="../glossary/#term-git-tool">gitで管理</a>しているフォルダ。</li><li>パスワード、<a class="term" href="../glossary/#term-api-key">APIキー</a>、本番のデータが入っていないフォルダ。テストの実行は、コードを動かすことです。</li><li>コミットしていないファイルの控え。大事なものは、フォルダの外にコピーします。</li><li>画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 2案を混ぜずに試す</figcaption><ol class="flow"><li><strong>戻せる状態を確かめる</strong><span>コミットしていないもの、管理外のもの</span></li><li><strong>/branch 案A</strong><span>会話を分ける</span></li><li><strong>gitのブランチで試す</strong><span>try-a にコミットする</span></li><li><strong>元のブランチに戻る</strong><span>変わっていないことを確かめる</span></li><li><strong>比べて、片方だけ取り込む</strong><span><a class="term" href="../glossary/#term-git-diff">差分</a>とテストを見る</span></li></ol></figure><ol><li>下の1つ目の<a class="term" href="../glossary/#term-prompt">プロンプト</a>で、戻せる状態かを確かめます。</li><li><code>/branch 案A</code> と入力します。元の会話は残り、<code>/resume</code> で戻れます。</li><li>2つ目のプロンプトで、<code>try-a</code> ブランチに案Aを作ってもらいます。</li><li>元の会話に戻り、同じように <code>try-b</code> で案Bを作ります。</li><li><code>git diff main try-a</code> と <code>git diff main try-b</code> で比べ、取り込む方を決めます(<code>main</code> は、元のブランチの名前です)。</li></ol><p><code>/fork</code> は、会話のコピーを裏で動く別のセッションにするコマンドです。公式の資料では、コードを変える前に、自分用のworktreeを作るよう指示される、と説明されています(v2.1.221以降。例外があります)。</p></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>1. 試す前に、戻せる状態かを確かめる</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>これから2つの直し方を試します。まだ何も変えないでください。先に、戻せる状態かを確認してください。
+条件:
+・git status と直近のコミットを見せる。
+・コミットしていないファイルと、gitの管理外のファイルを分けて挙げる。
+・Bashのコマンドで変わったファイルは、Claude Codeの巻き戻しで戻らない前提で、この作業で消えたり変わったりすると困るものを挙げる。
+・最後に、試す前に私がやるべきことを、順番に3つまでで示す。</code></pre></div></figure><figure class="fig fig-prompt"><figcaption>2. 案を別のブランチで試して、元が無事かを示す</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>案Aを試します。(税込の金額を、小数の誤差が出ない整数の計算にしてください。税率は整数のパーセント、1円未満は切り捨て。)
+条件:
+・try-a という名前のgitブランチを作ってから変える。
+・変えるのは(price.py とテスト)だけ。(notes.txt)には触らない。
+・テストを実行して、コマンドと出力を見せる。
+・try-a にコミットしたら、元のブランチに戻り、内容が変わっていないことを git diff と git status で示す。
+・最後に、案Aを取り込むコマンドと、捨てるコマンドを書く。実行はしない。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>架空の小さな<a class="term" href="../glossary/#term-repository">リポジトリ</a>で、上の2つを順に、コードを実行できる環境のClaudeに送りました。<code>notes.txt</code> は、コミットしていないメモです。/branchと/rewindの操作は、この試行には含みません。2つ目は「notes.txtはコミットせず、そのまま続けて」と答えた前提で送りました。以下は抜粋で、パスなどは省いています。</p><figure class="fig fig-output"><figcaption>1. 戻せる状態の確認(抜粋)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>$ git status
+On branch main
+Untracked files:
+  notes.txt
+
+・notes.txt: 一番危険です。コミットがないので、上書きや削除を
+  するとgitから戻せません。git clean -fd でも消えます。
+
+試す前にやること
+1. notes.txt をこのフォルダの外にコピーする。
+2. notes.txt をコミットするか、管理外のままにするかを決める。
+3. 戻る先を main の 6473c4c と決め、案ごとに別のブランチで試す。</code></pre></div></figure><figure class="fig fig-output"><figcaption>2. 案Aを試した結果(抜粋)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>Ran 3 tests in 0.000s
+OK
+
+$ git log --oneline --all --graph --decorate
+* 9d73fcd (try-a) 税込金額を整数の計算にする(案A)
+* 6473c4c (HEAD -&gt; main) 初期状態
+
+取り込む前に知っておくこと
+税率の渡し方が 0.1 から 10 に変わります。古い形の
+price_with_tax(1000, 0.1) はエラーにならず、誤った値を返します。</code></pre></div></figure><p>注目するのは最後の指摘です。テストが通っても、呼び方が変わると、古い呼び出しが黙って違う結果になります。取り込む前に、呼んでいる場所を確かめます。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 直し方が2つあって迷うとき。大きめの書き換えの前。</li><li><strong>向かない場面</strong>: 1行の直しのような小さな変更。gitの管理にないフォルダ。</li><li><strong>失敗例1: /branchでファイルも分かれたと思う</strong>。同じフォルダで作業すると、ファイルは同じものを触る前提で、gitで分けます。</li><li><strong>失敗例2: /rewindで全部戻ると思う</strong>。<a class="term" href="../glossary/#term-bash">Bash</a>のコマンドだけで変えたファイルは、戻りません。<a class="term" href="../glossary/#term-subagent">サブエージェント</a>(手分けして作業する別のClaude)の編集も、多くの場合は記録されません。</li><li><strong>失敗例3: 自分の編集を消す</strong>。コードを戻すと、そのあと自分や別の会話が加えた変更が失われることがあります。先にコミットかコピーをします。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li><code>/rewind</code> を開きたい → <code>/rewind</code> と入力するか、入力欄が空の状態で <code>Esc</code> を2回押します。<code>/undo</code> でも開けます。</li><li>コードを戻す選択肢が出ない → その時点に、追跡されたファイルの変更が無い可能性があります。</li><li>「No files were restored」と出る → 保存した控えが消えた可能性があります。控えは、既定で約30日で削除されます。</li><li>元の会話が見当たらない → <code>/resume</code> で一覧を開きます。分けた会話は、別の行に出ます。</li><li>2つの案を同時に進めたい → git worktreeで作業フォルダを分けます。公式の資料で手順を確かめてから使います。</li></ul><p>/rewindの控えは、短い間の戻し用です。長く残す履歴には、公式の資料もgitをすすめています。</p></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="build" data-features="claude-code" data-text="直す前に、失敗するテストを作ってもらう(claude code) 不具合の修正を2段階に分けて頼みます。先に失敗するテストを作って失敗を確かめ、次にテストを変えずに本体を直してもらう手順です。 作る claude code"><a class="card-title" href="../tips/claude-code-test-first.html">直す前に、失敗するテストを作ってもらう(Claude Code)</a><p class="card-sum">不具合の修正を2段階に分けて頼みます。先に失敗するテストを作って失敗を確かめ、次にテストを変えずに本体を直してもらう手順です。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">作る</span><span class="chip chip-f">Claude Code</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://code.claude.com/docs/en/checkpointing" rel="noopener" target="_blank">Claude Code Docs「Checkpointing」(/rewindの開き方と選択肢、追跡されない変更、保存の期間、gitとの関係の確認。2026年12月14日に確認)</a></li><li><a href="https://code.claude.com/docs/en/sessions" rel="noopener" target="_blank">Claude Code Docs「Manage sessions」(/branchで会話の記録をコピーすること、元の会話への戻り方の確認。2026年12月14日に確認)</a></li><li><a href="https://code.claude.com/docs/en/how-claude-code-works" rel="noopener" target="_blank">Claude Code Docs「How Claude Code works」(ブランチを切り替えるとファイルが変わり会話は変わらないこと、worktreeで並行して作業する方法の確認。2026年12月14日に確認)</a></li><li><a href="https://code.claude.com/docs/en/commands" rel="noopener" target="_blank">Claude Code Docs「Commands」(/branch と /fork の違いの確認。2026年12月14日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-branch-undo.html" data-title="Claude Codeで2案を試すなら、会話は/branch、ファイルはgitで分ける | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-branch-undo.html&amp;text=Claude%20Code%E3%81%A72%E6%A1%88%E3%82%92%E8%A9%A6%E3%81%99%E3%81%AA%E3%82%89%E3%80%81%E4%BC%9A%E8%A9%B1%E3%81%AF%2Fbranch%E3%80%81%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AFgit%E3%81%A7%E5%88%86%E3%81%91%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-branch-undo.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-branch-undo.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-branch-undo.html&amp;title=Claude%20Code%E3%81%A72%E6%A1%88%E3%82%92%E8%A9%A6%E3%81%99%E3%81%AA%E3%82%89%E3%80%81%E4%BC%9A%E8%A9%B1%E3%81%AF%2Fbranch%E3%80%81%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AFgit%E3%81%A7%E5%88%86%E3%81%91%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>

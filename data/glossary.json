@@ -1231,5 +1231,25 @@
   "link": [
    "自動テスト"
   ]
+ },
+ {
+  "id": "checkpoint",
+  "term": "チェックポイント",
+  "reading": "ちぇっくぽいんと",
+  "category": "Claudeの機能",
+  "explain": "Claude Codeが、作業の途中の状態を控えておく仕組みです。/rewindで前の時点に戻せます。戻らない変更もあります。",
+  "link": [
+   "チェックポイント"
+  ]
+ },
+ {
+  "id": "worktree",
+  "term": "worktree(ワークツリー)",
+  "reading": "わーくつりー",
+  "category": "開発まわりの言葉",
+  "explain": "1つのgitのリポジトリから、作業用のフォルダを別に作る機能です。ブランチごとに分けて、並行して作業できます。",
+  "link": [
+   "worktree"
+  ]
  }
 ]

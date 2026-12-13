@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>短いあいさつを、時間に合わせて組み立てる | あんなことこんなことClaude</title>
+<meta name="description" content="自分の読む速さを先に測り、秒数と字数の目安を渡して、短いあいさつを下書きしてもらう手順です。字数は自分で数え直します。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/speech-outline.html">
+<meta property="og:title" content="短いあいさつを、時間に合わせて組み立てる | あんなことこんなことClaude">
+<meta property="og:description" content="自分の読む速さを先に測り、秒数と字数の目安を渡して、短いあいさつを下書きしてもらう手順です。字数は自分で数え直します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/speech-outline.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "短いあいさつを、時間に合わせて組み立てる", "description": "自分の読む速さを先に測り、秒数と字数の目安を渡して、短いあいさつを下書きしてもらう手順です。字数は自分で数え直します。", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/speech-outline.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>短いあいさつを、時間に合わせて組み立てる</h1>
+    <p class="summary">自分の読む速さを先に測り、秒数と字数の目安を渡して、短いあいさつを下書きしてもらう手順です。字数は自分で数え直します。</p>
+    <p class="stamp">2026-12-14 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約10分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-write.html">書く</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>声に出して読む時間に合わせた、乾杯や締めのあいさつ</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「『何秒』だけでなく、自分が30秒で読める字数も伝える」です。返ってきた字数は、自分でも数えます。</p><p>忘年会や歓送迎会で、急に「ひとこと」を頼まれた人向けです。</p><figure class="fig fig-compare"><figcaption>図: 頼み方の違い</figcaption><table><thead><tr><th scope="col">「あいさつを考えて」だけ</th><th scope="col">時間と場面を伝える</th></tr></thead><tbody><tr><td>長さが読めない</td><td>読む速さから字数の目安が決まる</td></tr><tr><td>どこにでもある言葉になりやすい</td><td>入れたい出来事が入る</td></tr><tr><td>押したときに困る</td><td>削る文が先に分かる</td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>決められた時間に収まるあいさつを作ります。</li><li>書いていない出来事や数字が足されないようにします。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>場面、相手の人数、自分の立場。</li><li>入れたいことを2つまで。避けたいことも書きます。</li><li>自分の読む速さ。好きな文章を30秒だけ声に出して読み、何字進んだかを数えます。</li><li>人の名前や社外に出せない話は、書かずに試します。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 時間に合うあいさつができるまで</figcaption><ol class="flow"><li><strong>速さを測る</strong><span>30秒の音読で字数を数える</span></li><li><strong>条件を伝える</strong><span>場面、秒数、入れたいこと、避けたいこと</span></li><li><strong>声に出して読む</strong><span>時計で計る</span></li><li><strong>削る・直す</strong><span>言いにくい所だけ頼み直す</span></li></ol></figure><ol><li>30秒の音読で、自分の字数を数えます。</li><li>下の<a class="term" href="../glossary/#term-prompt">プロンプト</a>の( )を、自分の内容に書き換えて送ります。</li><li>返ってきた本文を、声に出して読み、時間を計ります。</li><li>長ければ、削る文を削ります。言いにくい所は「この行を、言いやすく」と頼みます。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><figure class="fig fig-prompt"><figcaption>時間に合わせて、あいさつを作る</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた3か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>(忘年会の乾杯)のあいさつを作ってください。
+背景: <mark class="ph">(職場の部内の忘年会。参加は12人ほど。私は幹事で、入社3年目です。)</mark>
+長さ: 声に出して読んで(40秒)くらい。私の読む速さは、30秒で(150字)くらいです。
+入れたいこと: <mark class="ph">(①今年は新しい受付の仕組みに切り替えて、みんなで慣れたこと ②料理は鍋で、締めは雑炊があること)</mark>
+避けたいこと: <mark class="ph">(特定の人の名前を出す、内輪だけに分かる冗談、長い前置き)</mark>
+出し方: 本文は、息つぎの所で改行してください。本文の字数と、読む時間の目安を添えてください。最後に、時間が押したときに削る文を1つ示してください。
+私が書いていない出来事や数字は、足さないでください。</code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>上のプロンプトを、( )の例のまま実際に送りました。場面は架空です。</p><figure class="fig fig-output"><figcaption>あいさつの本文</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>皆さん、今年も一年、
+お疲れさまでした。
+幹事を務めます、入社3年目の私から、
+乾杯のあいさつをさせていただきます。
+
+今年は、受付の仕組みが
+新しく切り替わりました。
+皆さんと一緒に、
+少しずつ慣れることができました。
+本当にありがとうございました。
+
+今日の料理は鍋です。
+締めには雑炊もありますので、
+最後まで
+ゆっくり楽しんでください。
+
+それでは、グラスをお持ちください。
+今年一年の皆さんのお疲れさまと、
+来年のご健康を願って、
+乾杯！</code></pre></div></figure><figure class="fig fig-output"><figcaption>添えられた目安</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>本文の字数: 約175字（句読点を除き、改行は数えない数え方で約155字）
+読む時間の目安: 約35〜40秒（30秒で150字の速さに、息つぎと乾杯の間を足した場合）
+時間が押したときに削る文: 「本当にありがとうございました。」</code></pre></div></figure><p>この本文をプログラムで数え直すと、改行を除いて205字でした(句読点と「！」を除くと186字)。Claudeが添えた「約175字」より、30字多い結果です。30秒で150字の速さなら、40秒で200字なので、本文は目安の近くに収まっています。ただし、字数の表示は、そのまま信じないでください。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 乾杯、締め、歓送迎のひとことのように、1分以内の短いあいさつ。</li><li><strong>向かない場面</strong>: 結婚式のスピーチのように、本人しか知らない思い出が中心の話。下書きの型までにします。</li><li><strong>失敗例1: 字数の表示をそのまま信じる</strong>。上の例のように、ずれることがあります。声に出して計ります。</li><li><strong>失敗例2: 読み上げると硬い</strong>。「話し言葉で。1文を短く」と足します。</li><li><strong>失敗例3: 知らない出来事が混ざる</strong>。足されていないかを確かめ、あれば消してもらいます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li>長すぎる → 「本文を30字短くして。入れたいことの2つは残して」と、数で頼みます。</li><li>どこにでもある言葉になる → 入れたい出来事を、具体的に1つ書き足します。</li><li>その場で忘れそう → 「3行のメモにして」と頼み、流れだけを持って行きます。</li><li>画面の表示は変わることがあります。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="beginner" data-purpose="organize" data-features="chat" data-text="「質問してから答えて」と頼んで、条件を詰める 答えを頼む前に、「先にあなたから質問して」と頼む方法です。決まっていないことをclaudeに聞き出してもらい、条件が固まってから答えてもらいます。 整理する 基本のチャット"><a class="card-title" href="../tips/ask-claude-to-ask-you.html">「質問してから答えて」と頼んで、条件を詰める</a><p class="card-sum">答えを頼む前に、「先にあなたから質問して」と頼む方法です。決まっていないことをClaudeに聞き出してもらい、条件が固まってから答えてもらいます。</p><p class="chips"><span class="chip lv-beginner">初心者向け</span><span class="chip">約10分</span><span class="chip">整理する</span><span class="chip chip-f">基本のチャット</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener" target="_blank">Claude Platform Docs「Prompting best practices」(背景や目的を伝えること、形式や条件を具体的に指定することの確認。2026年12月14日に確認)</a></li><li><a href="https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer" rel="noopener" target="_blank">Claude ヘルプセンター「My prompt isn’t giving me a helpful answer」(明確に伝えること、追加で直しを頼むことの確認。2026年12月14日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/speech-outline.html" data-title="短いあいさつを、時間に合わせて組み立てる | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fspeech-outline.html&amp;text=%E7%9F%AD%E3%81%84%E3%81%82%E3%81%84%E3%81%95%E3%81%A4%E3%82%92%E3%80%81%E6%99%82%E9%96%93%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fspeech-outline.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fspeech-outline.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fspeech-outline.html&amp;title=%E7%9F%AD%E3%81%84%E3%81%82%E3%81%84%E3%81%95%E3%81%A4%E3%82%92%E3%80%81%E6%99%82%E9%96%93%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
