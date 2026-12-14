@@ -980,5 +980,96 @@
     "features": [
       "claude-code"
     ]
+  },
+  {
+    "slug": "faq-from-reply-notes",
+    "title": "返信メモから、よくある質問の回答集を作る",
+    "level": "beginner",
+    "purpose": "write",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "rubric-grade-swap-order",
+    "title": "順番を入れ替えて採点し、基準を直す",
+    "level": "intermediate",
+    "purpose": "write",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "packing-list-from-schedule",
+    "title": "旅行や行事の予定から、持ち物の一覧を作る",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "claude-code-hooks-test-reminder",
+    "title": "Claude Codeのフックで、確認の抜けを防ぐ",
+    "level": "intermediate",
+    "purpose": "automate",
+    "features": [
+      "claude-code"
+    ]
+  },
+  {
+    "slug": "photo-to-inventory-list",
+    "title": "棚の写真から、在庫の一覧の下書きを作る",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "files"
+    ]
+  },
+  {
+    "slug": "source-quote-first",
+    "title": "長い資料は、先に原文を抜き出してもらってから要約する",
+    "level": "intermediate",
+    "purpose": "research",
+    "features": [
+      "files",
+      "chat"
+    ]
+  },
+  {
+    "slug": "phone-widget-countdown",
+    "title": "残り日数のウィジェットを作って、確かめる",
+    "level": "beginner",
+    "purpose": "build",
+    "features": [
+      "artifacts"
+    ]
+  },
+  {
+    "slug": "move-chats-into-projects-sort",
+    "title": "ちらばったチャットを、Projectにまとめ直す",
+    "level": "beginner",
+    "purpose": "organize",
+    "features": [
+      "projects"
+    ]
+  },
+  {
+    "slug": "connector-write-permission-check",
+    "title": "つないだアプリの書き込み権限を、作業の前に絞る",
+    "level": "intermediate",
+    "purpose": "automate",
+    "features": [
+      "connectors"
+    ]
+  },
+  {
+    "slug": "claude-code-sandbox-read-check",
+    "title": "Claude Codeのサンドボックスで、読める範囲を確かめる",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "claude-code"
+    ]
   }
 ]

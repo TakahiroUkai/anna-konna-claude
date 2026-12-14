@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>過去の返信メモからFAQの下書きを作る。食い違いは「要確認」に出してもらう | あんなことこんなことClaude</title>
+<meta name="description" content="返信メモを貼り、書いてあることだけで回答を作ってもらいます。答えのない質問と、メモどうしの食い違いは、埋めずに分けて出してもらいます。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/faq-from-reply-notes.html">
+<meta property="og:title" content="過去の返信メモからFAQの下書きを作る。食い違いは「要確認」に出してもらう | あんなことこんなことClaude">
+<meta property="og:description" content="返信メモを貼り、書いてあることだけで回答を作ってもらいます。答えのない質問と、メモどうしの食い違いは、埋めずに分けて出してもらいます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/faq-from-reply-notes.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "過去の返信メモからFAQの下書きを作る。食い違いは「要確認」に出してもらう", "description": "返信メモを貼り、書いてあることだけで回答を作ってもらいます。答えのない質問と、メモどうしの食い違いは、埋めずに分けて出してもらいます。", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/faq-from-reply-notes.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>過去の返信メモからFAQの下書きを作る。食い違いは「要確認」に出してもらう</h1>
+    <p class="summary">返信メモを貼り、書いてあることだけで回答を作ってもらいます。答えのない質問と、メモどうしの食い違いは、埋めずに分けて出してもらいます。</p>
+    <p class="stamp">2026-12-15 時点の情報</p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約15分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-write.html">書く</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-chat.html">基本のチャット</a></td></tr><tr><th scope="row">作れるもの</th><td>お客さんにそのまま返せるよくある質問の回答集(下書き)と、決めるべきことの一覧</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「答えを作らせる前に、埋めてはいけない所を指定する」です。返信メモに無いことは「要確認」に出してもらいます。</p><p>同じ質問に、毎回文章を書いている人向けです。<a class="term" href="../glossary/#term-faq">FAQ</a>は、よくある質問と回答をまとめたものです。</p><figure class="fig fig-compare"><figcaption>図: 出力を2つに分ける</figcaption><table><thead><tr><th scope="col">分け方</th><th scope="col">中身と次にすること</th></tr></thead><tbody><tr><td>回答できる</td><td>メモに書いてある内容。メモ番号を見て確かめる</td></tr><tr><td>要確認</td><td>答えが無い質問と食い違い。自分で決めて書き足す</td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>返信にかける時間を減らす下書きを作ります。</li><li>あいまいなルールを、お客さんに出す前に見つけます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>過去の返信文やメモ。5〜10件あれば試せます。</li><li>最近来て、まだ答えを決めていない質問。</li><li>貼る前に、お客さんの名前、住所、注文番号などは消します。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 返信メモからFAQまで</figcaption><ol class="flow"><li><strong>返信メモを集める</strong><span>個人情報は消す</span></li><li><strong>番号をつけて貼る</strong><span>根拠を追えるようにする</span></li><li><strong>回答と要確認に分ける</strong><span>下の<a class="term" href="../glossary/#term-prompt">プロンプト</a>を使う</span></li><li><strong>番号をたどって確かめる</strong><span>メモと同じ内容か</span></li><li><strong>要確認を自分で決める</strong><span>決めた内容をメモに足す</span></li></ol></figure></section><section id="s4"><h2>そのまま使えるプロンプト</h2><p>( )の中は、自分の内容に書き換えてください。</p><figure class="fig fig-prompt"><figcaption>返信メモから、FAQの下書きを作る</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた1か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>次の返信メモから、よくある質問の回答集(FAQ)の下書きを作ってください。
+背景: 個人で(ハンドメイド雑貨のネット販売)をしていて、同じ質問に毎回文章を書いています。
+条件:
+・質問は、お客さんが使いそうな言葉で見出しにする。
+・回答は、返信メモに書いてあることだけを使う。2〜3文、です・ます調。
+・メモに答えがない質問や、メモどうしで食い違う内容は、推測で埋めずに「要確認」として最後にまとめる。
+・各回答の末尾に、根拠にしたメモの番号を書く。
+返信メモ:
+(1. ご入金の確認後、3営業日以内に発送します。
+2. ラッピングは1点100円で承ります。
+3. 12月中はラッピング無料です。
+4. 返品は、到着から7日以内にご連絡ください。破損していた場合の送料は当店で負担します。
+5. お支払いは銀行振込とクレジットカードがご利用いただけます。
+6. ご入金から5日ほどで発送しています。)
+最近来て、まだ答えていない質問:
+<mark class="ph">(領収書は出せますか / 海外にも送れますか)</mark></code></pre></div></figure></section><section id="s5"><h2>実際の出力例</h2><p>上の文章を、( )の例のまま、Claudeに送りました。店もメモも架空です。以下は抜粋です。</p><figure class="fig fig-output"><figcaption>出力(抜粋)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>Q. ラッピングはできますか？料金はかかりますか？
+ラッピングは承っております。通常は1点100円ですが、
+12月中は無料です。(メモ2・3)
+
+要確認
+・いつ発送されますか？
+  メモ1は「ご入金の確認後、3営業日以内」、
+  メモ6は「ご入金から5日ほど」で、食い違う可能性があります。
+  起点と数え方も違うため、表現を1つに決めてください。
+・領収書は出せますか？ メモに答えがありません。
+・海外にも送れますか？ メモに答えがありません。</code></pre></div></figure><p>注目するのは発送日です。どちらか一方で回答を作らず、2つの違いを出してきました。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: ネット販売、教室、サークルの事務などで、同じ質問が繰り返し来るとき。</li><li><strong>向かない場面</strong>: 個別の事情で答えが変わる相談。規約や法律の判断が必要な内容。</li><li><strong>失敗例1: 書いていない条件を見落とす</strong>。この試行では、お客さん都合の返品を受けるかは、メモにありません。それは「要確認」に出ませんでした。抜けは自分でも探します。</li><li><strong>失敗例2: 期間限定の内容を残す</strong>。「12月中は無料」のような回答は、書き直す日を決めておきます。</li><li><strong>失敗例3: 古いメモを混ぜる</strong>。料金改定の前のメモは、外してから貼ります。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li>回答が長い → 「スマホで3行以内に」と足します。</li><li>メモに無いことが書かれている → 「根拠のメモ番号を示せない文は削ってください」と頼みます。</li><li>言い回しが硬い → 自分がよく使う返信を1つ貼り、「この口調で」と頼みます。</li><li>要確認が何も出ない → 「メモを読んだお客さんが、次に聞きそうな質問を5つ挙げてください」と足します。</li></ul><p>公開する前に、回答を1つずつ、今の料金や条件と照らし合わせてください。公式の資料も、誤りを減らす工夫をしても、大事な内容は確かめるように書いています。</p></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="beginner" data-purpose="write" data-features="chat" data-text="お店への問い合わせは、先に時系列の表を作る。日付の食い違いにも気づける 思い出した順のメモをclaudeに渡し、日付順の表にしてから問い合わせ文を作る方法です。架空の例では、電話の日と箱を開けた日が前後する可能性が指摘されました。 書く 基本のチャット"><a class="card-title" href="../tips/inquiry-message-draft.html">お店への問い合わせは、先に時系列の表を作る。日付の食い違いにも気づける</a><p class="card-sum">思い出した順のメモをClaudeに渡し、日付順の表にしてから問い合わせ文を作る方法です。架空の例では、電話の日と箱を開けた日が前後する可能性が指摘されました。</p><p class="chips"><span class="chip lv-beginner">初心者向け</span><span class="chip">約10分</span><span class="chip">書く</span><span class="chip chip-f">基本のチャット</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" rel="noopener" target="_blank">Claude Platform Docs「Reduce hallucinations」(分からないと言えるようにすること、根拠を示させること、最後は自分で確かめることの確認。2026年12月15日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/faq-from-reply-notes.html" data-title="過去の返信メモからFAQの下書きを作る。食い違いは「要確認」に出してもらう | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Ffaq-from-reply-notes.html&amp;text=%E9%81%8E%E5%8E%BB%E3%81%AE%E8%BF%94%E4%BF%A1%E3%83%A1%E3%83%A2%E3%81%8B%E3%82%89FAQ%E3%81%AE%E4%B8%8B%E6%9B%B8%E3%81%8D%E3%82%92%E4%BD%9C%E3%82%8B%E3%80%82%E9%A3%9F%E3%81%84%E9%81%95%E3%81%84%E3%81%AF%E3%80%8C%E8%A6%81%E7%A2%BA%E8%AA%8D%E3%80%8D%E3%81%AB%E5%87%BA%E3%81%97%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Ffaq-from-reply-notes.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Ffaq-from-reply-notes.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Ffaq-from-reply-notes.html&amp;title=%E9%81%8E%E5%8E%BB%E3%81%AE%E8%BF%94%E4%BF%A1%E3%83%A1%E3%83%A2%E3%81%8B%E3%82%89FAQ%E3%81%AE%E4%B8%8B%E6%9B%B8%E3%81%8D%E3%82%92%E4%BD%9C%E3%82%8B%E3%80%82%E9%A3%9F%E3%81%84%E9%81%95%E3%81%84%E3%81%AF%E3%80%8C%E8%A6%81%E7%A2%BA%E8%AA%8D%E3%80%8D%E3%81%AB%E5%87%BA%E3%81%97%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
