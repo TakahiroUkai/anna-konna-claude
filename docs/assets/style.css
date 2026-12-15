@@ -251,3 +251,9 @@ details.howto summary { cursor: pointer; font-weight: 700; font-size: .95rem; }
 .imgs li { margin: 0; min-width: 0; }
 .imgs img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
 .imgs p { margin: .45rem 0 0; font-size: .86rem; color: var(--muted); line-height: 1.7; }
+
+.prompt-open { margin: .4rem 0 0; font-size: .85rem; color: var(--muted); }
+.jump-prompt { margin: .6rem 0; }
+.jump-prompt a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 1rem; border: 1px solid var(--accent); border-radius: 8px; font-weight: 700; }
+.fig-prompt { scroll-margin-top: 1rem; }
+.cheatsheet .prompt-open { display: none; }

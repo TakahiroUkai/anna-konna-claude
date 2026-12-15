@@ -258,7 +258,8 @@ def render_fig(head, lines):
         return (f'<figure class="fig fig-prompt">{cap}<div class="prompt">'
                 f'<div class="prompt-bar"><span>{bar}</span>'
                 f'<button type="button" class="copy" data-copy>コピー</button></div>'
-                f'<pre><code>{code}</code></pre></div></figure>')
+                f'<pre><code>{code}</code></pre></div>'
+                f'<p class="prompt-open">コピーしたら、<a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai を開く(別のタブ)</a>で貼り付けます。</p></figure>')
     if kind == "svg":
         return f'<figure class="fig fig-svg">{cap}{chr(10).join(lines).strip()}</figure>'
     if kind == "output":
@@ -616,6 +617,10 @@ def sister_html():
 def render_tip(t, tips):
     root = "../"
     body_html, nav = render_body(t["body"], root)
+    jump = ""
+    if 'class="fig fig-prompt"' in body_html:
+        body_html = body_html.replace('<figure class="fig fig-prompt">', '<figure class="fig fig-prompt" id="first-prompt">', 1)
+        jump = '<p class="jump-prompt"><a href="#first-prompt">そのまま使うプロンプトへ移動 ↓</a></p>'
     inpage = "".join(f'<li><a href="#{sid}">{esc(x)}</a></li>' for sid, x in nav)
     page = f"""<div class="wrap doc">
   <div class="doc-head">
@@ -623,6 +628,7 @@ def render_tip(t, tips):
     <h1>{esc(t["title"])}</h1>
     <p class="summary">{esc(t["summary"])}</p>
     <p class="stamp">{esc(t["updated"])} 時点の情報</p>
+    {jump}
     {spec_table(t, root)}
     <ul class="inpage" aria-label="このページの内容">{inpage}</ul>
   </div>
