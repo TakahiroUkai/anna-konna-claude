@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>テストが落ちたままClaude Codeを終わらせない。Stopフックの作り方と、止まらない3つの場面 | あんなことこんなことClaude</title>
+<meta name="description" content="Claude Codeが返答を終えるときにテストを実行するStopフックを作ります。単体での確かめ方、効かない場面、安全面まで扱います。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-hooks-test-reminder.html">
+<meta property="og:title" content="テストが落ちたままClaude Codeを終わらせない。Stopフックの作り方と、止まらない3つの場面 | あんなことこんなことClaude">
+<meta property="og:description" content="Claude Codeが返答を終えるときにテストを実行するStopフックを作ります。単体での確かめ方、効かない場面、安全面まで扱います。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-hooks-test-reminder.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "テストが落ちたままClaude Codeを終わらせない。Stopフックの作り方と、止まらない3つの場面", "description": "Claude Codeが返答を終えるときにテストを実行するStopフックを作ります。単体での確かめ方、効かない場面、安全面まで扱います。", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-hooks-test-reminder.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:modified_time" content="2026-12-16">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>テストが落ちたままClaude Codeを終わらせない。Stopフックの作り方と、止まらない3つの場面</h1>
+    <p class="summary">Claude Codeが返答を終えるときにテストを実行するStopフックを作ります。単体での確かめ方、効かない場面、安全面まで扱います。</p>
+    <p class="stamp">2026-12-16 時点の情報</p>
+    <p class="jump-prompt"><a href="#first-prompt">そのまま使うプロンプトへ移動 ↓</a></p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約30分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-automate.html">自動化する</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-claude-code.html">Claude Code</a></td></tr><tr><th scope="row">作れるもの</th><td>作業の終わりにテストを実行し、失敗したら続きを促すフックと、3通りの確認結果</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「テストの実行は、お願いではなく<a class="term" href="../glossary/#term-hook">フック</a>に任せ、フックは単体で3通り試してから使う」です。ただし、これは成功を保証する仕組みではありません。</p><p>「終わりました」と言われたのに、テストが落ちていた経験がある人向けです。フックは、<a class="term" href="../glossary/#term-claude-code">Claude Code</a>の決まった場面で、自分の用意したコマンドを自動で動かす仕組みです。Stopフックは、Claudeが返答を終えようとする場面で動きます。</p><figure class="fig fig-compare"><figcaption>図: 終了コードでの違い(Stopフックの場合)</figcaption><table><thead><tr><th scope="col">スクリプトの終わり方</th><th scope="col">Claude Codeの動き(公式の説明)</th></tr></thead><tbody><tr><td><a class="term" href="../glossary/#term-exit-code">終了コード</a>0</td><td>そのまま終了できる</td></tr><tr><td>終了コード2</td><td>終了を止め、<a class="term" href="../glossary/#term-stderr">標準エラー</a>の内容をClaudeに渡して続けさせる</td></tr><tr><td>それ以外(1など)</td><td>エラー扱いでも、終了は止まらない</td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>作業の終わりに、テストを自動で実行します。</li><li>失敗したら、失敗の内容をClaudeに渡して、直しを続けてもらいます。</li><li>効かない場面を知って、確認を残します。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>Claude Codeと、コマンドで実行できる<a class="term" href="../glossary/#term-automated-test">自動テスト</a>があるプロジェクト。例はPythonです。</li><li>元に戻せる状態(<a class="term" href="../glossary/#term-commit">コミット</a>など)。</li><li>中身を自分で読めるフォルダ。公式の説明では、コマンドのフックは<strong>あなたの権限そのもの</strong>で動きます。ファイルの変更も削除もできるため、読まずに追加しません。</li><li>画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 案を作って、試してから使う</figcaption><ol class="flow"><li><strong>案を出してもらう</strong><span>まだファイルは作らない</span></li><li><strong>中身を読む</strong><span>通信や削除が無いか</span></li><li><strong>単体で3通り試す</strong><span>失敗、成功、くり返し</span></li><li><strong>Claude Codeで確かめる</strong><span>わざと落ちるテストで</span></li><li><strong><a class="term" href="../glossary/#term-git-diff">差分</a>を見る</strong><span>テストが弱くなっていないか</span></li></ol></figure><ol><li>下の<a class="term" href="../glossary/#term-prompt">プロンプト</a>で案を出してもらい、全部読みます。</li><li>問題がなければ、ファイルを作ってもらいます。<code>.claude/settings.local.json</code> は、手で作った場合に自動でGitの対象外になるとは限りません。<code>git status</code> で確かめます。</li><li><a class="term" href="../glossary/#term-terminal">ターミナル</a>で、次のように入力を渡して、終了コードを見ます。</li></ol><ul><li>くり返しでない場合: <code>echo '{"stop_hook_active": false}' | bash .claude/hooks/require-tests.sh; echo $?</code></li><li>くり返しの場合: <code>echo '{"stop_hook_active": true}' | bash .claude/hooks/require-tests.sh; echo $?</code></li></ul><p>1つ目は、テストが落ちるときは2、通るときは0です。2つ目は、いつも0です。</p><ol><li>単体で問題が無ければ、Claude Codeを起動し、信頼の確認が出たら内容を読んで判断します。わざと落ちるテストを置いて、続きが促されるかを見ます。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><p>( )の中は、自分の環境に書き換えてください。</p><figure class="fig fig-prompt" id="first-prompt"><figcaption>Stopフックの案を作ってもらう</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた1か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>Claude Codeで、作業を終える前に自動テストが必ず実行されるように、Stopフックの案を作ってください。まだファイルは作らず、案を見せてください。
+環境: <mark class="ph">(Pythonのプロジェクト。テストは python3 -m unittest -q で実行する。macOS)</mark>
+条件:
+・設定は .claude/settings.local.json、スクリプトは .claude/hooks/require-tests.sh にする。
+・テストが失敗したら終了コード2にして、失敗の出力の最後の20行を標準エラーに出す。
+・入力のJSONの stop_hook_active が true のときは、何もせず終了コード0にする(くり返しを防ぐため)。
+・通信、ファイルの削除、インストールはしない。
+・スクリプトを1行ずつ短く説明し、このフックで防げないことを3つ挙げる。</code></pre></div><p class="prompt-open">コピーしたら、<a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai を開く(別のタブ)</a>で貼り付けます。</p></figure></section><section id="s5"><h2>実際の出力例</h2><p>上の文章を、( )の例のまま、Claudeに送りました。以下は、出てきたスクリプトの抜粋です。</p><figure class="fig fig-output"><figcaption>出力(抜粋)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>input=$(cat)
+active=$(printf &#x27;%s&#x27; &quot;$input&quot; | python3 -I -c &#x27;import json,sys; print(json.load(sys.stdin).get(&quot;stop_hook_active&quot;) is True)&#x27;)
+if [ &quot;$active&quot; = &quot;True&quot; ]; then exit 0; fi
+cd &quot;${CLAUDE_PROJECT_DIR:-.}&quot; || exit 2
+output=$(python3 -m unittest -q 2&gt;&amp;1)
+status=$?
+if [ &quot;$status&quot; -ne 0 ]; then
+  printf &#x27;%s\n&#x27; &quot;$output&quot; | tail -n 20 &gt;&amp;2
+  exit 2
+fi</code></pre></div></figure><aside class="note"><figcaption>このあと1行足しました</figcaption><p>公式の説明には、標準出力が空で、標準エラーに「No such file」などが含まれると、スクリプトが見つからないとみなして<strong>終了を止めない</strong>、という例外があります。テストの失敗文にもこの言葉は入りえます。そこで <code>exit 2</code> の前に <code>echo "テストが失敗しました"</code> を足しました。この例外に当たる場合の動きは、実機では確かめていません。</p></aside><p>1行足したスクリプトを、Linux上の小さな架空のプロジェクトで単体実行しました。</p><figure class="fig fig-output"><figcaption>単体で試した結果(終了コード)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>テストが落ちる、stop_hook_active が false → 2
+テストが落ちる、stop_hook_active が true  → 0
+テストが通る                              → 0
+テストが1件も無い(Python 3.13)           → 2</code></pre></div></figure><p>今回は単体の確認だけです。Claude Codeの中でフックが動くところは確かめていません。手順4は自分の環境で行ってください。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: テストが数十秒で終わる、手元の小さなプロジェクト。</li><li><strong>向かない場面</strong>: テストが長い、本番のデータや外部サービスに触れる。テストは何度も動きます。</li><li><strong>止まらない場面1: 2回目の終了</strong>。この案は <code>stop_hook_active</code> が <code>true</code> なら通します。直っていなくても終われます。</li><li><strong>止まらない場面2: 連続の上限</strong>。公式では、Stopフックが8回続けて止めると、次は打ち切られます(Claudeがツールを使うと数え直し)。</li><li><strong>止まらない場面3: テストが弱い</strong>。テストを消したり飛ばしたりすれば通ります。差分でテストのファイルも見ます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li>フックが動かない → 信頼の確認を承認していないと、設定ファイルのフックは実行されません。次に、ファイルの場所とJSONの書き方を確かめます。</li><li>原因が分からない → <code>claude --debug</code> で起動し、<code>~/.claude/debug/</code> のログを見ます。</li><li>失敗しても止まらない → 終了コードを確かめます。<code>exit 1</code> では止まりません。</li><li>終わるまで長い → コマンドのフックは、初期値で600秒まで動けます。速いテストだけに絞ります。</li><li>知らない<a class="term" href="../glossary/#term-repository">リポジトリ</a>で作業する → <code>-p</code>(対話なしの実行)では信頼の確認が出ず、リポジトリ内のフックが動きます。先に <code>.claude/</code> の中を読みます。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="build" data-features="claude-code" data-text="直す前に、失敗するテストを作ってもらう(claude code) 不具合の修正を2段階に分けて頼みます。先に失敗するテストを作って失敗を確かめ、次にテストを変えずに本体を直してもらう手順です。 作る claude code"><a class="card-title" href="../tips/claude-code-test-first.html">直す前に、失敗するテストを作ってもらう(Claude Code)</a><p class="card-sum">不具合の修正を2段階に分けて頼みます。先に失敗するテストを作って失敗を確かめ、次にテストを変えずに本体を直してもらう手順です。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">作る</span><span class="chip chip-f">Claude Code</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://code.claude.com/docs/en/hooks" rel="noopener" target="_blank">Claude Code Docs「Hooks reference」(Stopフック、終了コード2の扱い、stop_hook_active、連続8回の上限、時間切れの初期値、権限の注意、信頼の確認画面の確認。2026年12月16日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/claude-code-hooks-test-reminder.html" data-title="テストが落ちたままClaude Codeを終わらせない。Stopフックの作り方と、止まらない3つの場面 | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-hooks-test-reminder.html&amp;text=%E3%83%86%E3%82%B9%E3%83%88%E3%81%8C%E8%90%BD%E3%81%A1%E3%81%9F%E3%81%BE%E3%81%BEClaude%20Code%E3%82%92%E7%B5%82%E3%82%8F%E3%82%89%E3%81%9B%E3%81%AA%E3%81%84%E3%80%82Stop%E3%83%95%E3%83%83%E3%82%AF%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9%E3%81%A8%E3%80%81%E6%AD%A2%E3%81%BE%E3%82%89%E3%81%AA%E3%81%843%E3%81%A4%E3%81%AE%E5%A0%B4%E9%9D%A2%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-hooks-test-reminder.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-hooks-test-reminder.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fclaude-code-hooks-test-reminder.html&amp;title=%E3%83%86%E3%82%B9%E3%83%88%E3%81%8C%E8%90%BD%E3%81%A1%E3%81%9F%E3%81%BE%E3%81%BEClaude%20Code%E3%82%92%E7%B5%82%E3%82%8F%E3%82%89%E3%81%9B%E3%81%AA%E3%81%84%E3%80%82Stop%E3%83%95%E3%83%83%E3%82%AF%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9%E3%81%A8%E3%80%81%E6%AD%A2%E3%81%BE%E3%82%89%E3%81%AA%E3%81%843%E3%81%A4%E3%81%AE%E5%A0%B4%E9%9D%A2%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
