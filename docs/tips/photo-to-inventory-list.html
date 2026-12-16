@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>棚の写真から在庫の一覧を下書き。「見えた分だけ数える」と頼むのがコツ | あんなことこんなことClaude</title>
+<meta name="description" content="棚の写真を渡して、品名と数の表を作ってもらいます。奥の物は推測させず、自分で確かめる項目を残します。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/photo-to-inventory-list.html">
+<meta property="og:title" content="棚の写真から在庫の一覧を下書き。「見えた分だけ数える」と頼むのがコツ | あんなことこんなことClaude">
+<meta property="og:description" content="棚の写真を渡して、品名と数の表を作ってもらいます。奥の物は推測させず、自分で確かめる項目を残します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/photo-to-inventory-list.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "棚の写真から在庫の一覧を下書き。「見えた分だけ数える」と頼むのがコツ", "description": "棚の写真を渡して、品名と数の表を作ってもらいます。奥の物は推測させず、自分で確かめる項目を残します。", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/photo-to-inventory-list.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>棚の写真から在庫の一覧を下書き。「見えた分だけ数える」と頼むのがコツ</h1>
+    <p class="summary">棚の写真を渡して、品名と数の表を作ってもらいます。奥の物は推測させず、自分で確かめる項目を残します。</p>
+    <p class="stamp">2026-12-17 時点の情報</p>
+    <p class="jump-prompt"><a href="#first-prompt">そのまま使うプロンプトへ移動 ↓</a></p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約10分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-organize.html">整理する</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-files.html">ファイルの読み込み</a></td></tr><tr><th scope="row">作れるもの</th><td>数の確かさと確かめ方がついた、在庫の一覧の下書き</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「写真の数は、下書きとして扱う」です。見えた分だけを数えてもらい、残りは棚の前で確かめます。</p><p>日用品や備品の買い足しを、家や職場で調べるのがおっくうな人向けです。</p><figure class="fig fig-compare"><figcaption>図: 写真で分かること、分からないこと</figcaption><table><thead><tr><th scope="col">写真で分かりやすい</th><th scope="col">棚の前で確かめる</th></tr></thead><tbody><tr><td>手前にある物の品名</td><td>奥に隠れた物</td></tr><tr><td>表示が読める入り数</td><td>開封して減った中身</td></tr><tr><td>見えている箱の数</td><td>表示の無い物の正体</td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>一覧をゼロから打つ手間を減らします。</li><li>「見えた」と「分からない」を分けて、確かめる場所を絞ります。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>棚の写真。段ごとに、正面から明るい場所で撮ります。</li><li>対応する画像の形式は JPEG、PNG、GIF、WebP です。</li><li>1枚は8000×8000画素まで、1つのチャットに20ファイルまでです(公式ヘルプ)。</li><li>住所が書かれた荷札、書類、家族の顔は、写らないようにします。</li><li>画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 写真から一覧まで</figcaption><ol class="flow"><li><strong>段ごとに撮る</strong><span>表示の面を手前に向ける</span></li><li><strong>写真と<a class="term" href="../glossary/#term-prompt">プロンプト</a>を送る</strong><span>1回に1つの棚</span></li><li><strong>表の「確かさ」を見る</strong><span>隠れた物、不明の物</span></li><li><strong>棚の前で数える</strong><span>表を直す</span></li><li><strong>直した表を保存する</strong><span>日付を書く</span></li></ol></figure></section><section id="s4"><h2>そのまま使えるプロンプト</h2><p>写真を添えて送ります。( )の中は、自分の場所に書き換えてください。</p><figure class="fig fig-prompt" id="first-prompt"><figcaption>棚の写真から、在庫の一覧を下書きする</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>この写真は、(家の収納棚)です。写っている物の在庫の一覧の下書きを表にしてください。
+列は「段／品名／数／数の確かさ／確かめ方」の5つです。
+条件:
+・数は、写真で見えている分だけ数える。奥に隠れていそうな分は足さない。
+・「数の確かさ」は「見えた」「一部が隠れている」「分からない」のどれかにする。
+・箱やパックの数と、中身の数は分けて書く。中身の数は、表示が読めるときだけ書く。
+・品名が読めない物は、推測せず「不明」と書き、色と形を添える。
+・表のあとに、私が棚の前で確かめることを3つ以内で挙げる。</code></pre></div><p class="prompt-open">コピーしたら、<a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai を開く(別のタブ)</a>で貼り付けます。</p></figure></section><section id="s5"><h2>実際の出力例</h2><p>次の図を使って試しました。実物の写真ではなく、こちらで描いた架空の棚の絵です。</p><figure class="fig fig-images"><figcaption>試した絵(自作の図。実物の写真ではありません)</figcaption><ul class="imgs"><li><img src="../assets/shelf-sample.png" alt="3段の棚の絵。電池、電球、ごみ袋、テープ、キッチンペーパー、ティッシュなどが並ぶ" loading="lazy"></li></ul></figure><p>上の文章を、( )の例のまま、この絵と一緒にClaudeに送りました。以下は抜粋です。</p><figure class="fig fig-output"><figcaption>出力(抜粋)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>上 | 単3電池(4本入) | 3パック/中身:表示上は計12本 | 見えた
+上 | 不明(灰色の四角い箱状の物) | 1個 | 見えた
+中 | 不明(緑色の四角い物。上のごみ袋の後ろ) | 1個 | 一部が隠れている
+中 | 不明(茶色の輪の形の物。中央に穴) | 4個 | 見えた
+下 | ティッシュ(5箱パック) | 3パック/中身:表示上は計15箱 | 見えた</code></pre></div></figure><p>表示の無い輪は、テープと決めつけずに「不明」になりました。実物の写真は、影や重なりで読み違いが増えます。同じ結果になるとは限りません。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 年末の備品の確認、引っ越し前の整理、買い物前の下調べ。</li><li><strong>向かない場面</strong>: 数の間違いが許されない棚卸し、薬や食品の期限の管理。</li><li><strong>失敗例1: 引きで1枚だけ撮る</strong>。文字が小さいと読み違えます。段ごとに撮り直します。</li><li><strong>失敗例2: 合計をそのまま使う</strong>。公式の資料は、小さい物が多いと数が正確でない場合があるとしています。</li><li><strong>失敗例3: 2枚に同じ物が写る</strong>。二重に数えることがあります。境目を決めて撮るか、重なりを伝えます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li>文字を読み違える → 近づいて撮り、向きを直します。画像は1000×1000画素以上が目安です。</li><li>細かい物の数が合わない → 並べ直してから撮るか、手で数えます。</li><li>表が大まかすぎる → 「同じ物でも大きさが違えば行を分ける」と足します。</li><li>品名を勝手に決める → 「表示が読めない物は不明のまま」と、もう一度頼みます。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="beginner" data-purpose="organize" data-features="files chat" data-text="写真を渡して、書かれている内容を表にする レシートや書類の写真をclaudeに渡し、日付・品目・金額の表にしてもらう方法です。表を信じる前に、合計が合うかを確かめる手順までを1セットにしています。 整理する ファイルの読み込み 基本のチャット"><a class="card-title" href="../tips/image-read-receipt.html">写真を渡して、書かれている内容を表にする</a><p class="card-sum">レシートや書類の写真をClaudeに渡し、日付・品目・金額の表にしてもらう方法です。表を信じる前に、合計が合うかを確かめる手順までを1セットにしています。</p><p class="chips"><span class="chip lv-beginner">初心者向け</span><span class="chip">約10分</span><span class="chip">整理する</span><span class="chip chip-f">ファイルの読み込み</span><span class="chip chip-f">基本のチャット</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  <section class="books"><h2>この内容を扱っている本</h2><ul class="book-list"><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術</a><div class="by">ソーテック社</div></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技</a><div class="by">リンクアップ(技術評論社)</div></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理</a><div class="by">秀和システム新社</div></li></ul></section>
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" rel="noopener" target="_blank">Claude ヘルプセンター「Upload files to Claude」(画像の形式、大きさ、枚数の確認。2026年12月17日に確認)</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/vision" rel="noopener" target="_blank">Claude Platform Docs「Vision」(個数の数え方はおおよそになる場合があること、小さい画像や回転した画像で誤りうることの確認。2026年12月17日に確認)</a></li><li><a href="https://www.amazon.co.jp/s?k=9784800721631&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">はじめての生成AI Claude「超」活用術(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784800721631" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784297158385&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">今すぐ使えるかんたんEx Claude 仕事術&amp;時短技(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784297158385" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li><li><a href="https://www.amazon.co.jp/s?k=9784798077383&amp;tag=torisetsu99-22" rel="sponsored noopener" target="_blank">これからのAI×業務改善本格講座 Claude AIで超効率資料作成・情報整理(Amazonで見る)</a><span class="by">書誌情報の確認: <a href="https://www.maruzenjunkudo.co.jp/products/9784798077383" rel="noopener" target="_blank">丸善ジュンク堂書店</a></span></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/photo-to-inventory-list.html" data-title="棚の写真から在庫の一覧を下書き。「見えた分だけ数える」と頼むのがコツ | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphoto-to-inventory-list.html&amp;text=%E6%A3%9A%E3%81%AE%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%9C%A8%E5%BA%AB%E3%81%AE%E4%B8%80%E8%A6%A7%E3%82%92%E4%B8%8B%E6%9B%B8%E3%81%8D%E3%80%82%E3%80%8C%E8%A6%8B%E3%81%88%E3%81%9F%E5%88%86%E3%81%A0%E3%81%91%E6%95%B0%E3%81%88%E3%82%8B%E3%80%8D%E3%81%A8%E9%A0%BC%E3%82%80%E3%81%AE%E3%81%8C%E3%82%B3%E3%83%84%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphoto-to-inventory-list.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphoto-to-inventory-list.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphoto-to-inventory-list.html&amp;title=%E6%A3%9A%E3%81%AE%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%9C%A8%E5%BA%AB%E3%81%AE%E4%B8%80%E8%A6%A7%E3%82%92%E4%B8%8B%E6%9B%B8%E3%81%8D%E3%80%82%E3%80%8C%E8%A6%8B%E3%81%88%E3%81%9F%E5%88%86%E3%81%A0%E3%81%91%E6%95%B0%E3%81%88%E3%82%8B%E3%80%8D%E3%81%A8%E9%A0%BC%E3%82%80%E3%81%AE%E3%81%8C%E3%82%B3%E3%83%84%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
