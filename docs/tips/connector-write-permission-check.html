@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>つないだアプリへの書き込みは、頼む前に「予行」で止める。権限の設定と分けて考える | あんなことこんなことClaude</title>
+<meta name="description" content="コネクタ(Claudeを他のアプリにつなぐ仕組み)で書き込みを頼む前に、予行で変更案だけを出させます。公式で確かめた権限の設定と、確認できなかった範囲も分けて整理します。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/connector-write-permission-check.html">
+<meta property="og:title" content="つないだアプリへの書き込みは、頼む前に「予行」で止める。権限の設定と分けて考える | あんなことこんなことClaude">
+<meta property="og:description" content="コネクタ(Claudeを他のアプリにつなぐ仕組み)で書き込みを頼む前に、予行で変更案だけを出させます。公式で確かめた権限の設定と、確認できなかった範囲も分けて整理します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/connector-write-permission-check.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "つないだアプリへの書き込みは、頼む前に「予行」で止める。権限の設定と分けて考える", "description": "コネクタ(Claudeを他のアプリにつなぐ仕組み)で書き込みを頼む前に、予行で変更案だけを出させます。公式で確かめた権限の設定と、確認できなかった範囲も分けて整理します。", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/connector-write-permission-check.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>つないだアプリへの書き込みは、頼む前に「予行」で止める。権限の設定と分けて考える</h1>
+    <p class="summary">コネクタ(Claudeを他のアプリにつなぐ仕組み)で書き込みを頼む前に、予行で変更案だけを出させます。公式で確かめた権限の設定と、確認できなかった範囲も分けて整理します。</p>
+    <p class="stamp">2026-12-19 時点の情報</p>
+    <p class="jump-prompt"><a href="#first-prompt">そのまま使うプロンプトへ移動 ↓</a></p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-intermediate.html"><span class="chip lv-intermediate">中級者向け</span></a> 設定や考え方の理解が少し要る。いくつかの機能を組み合わせる。</td></tr><tr><th scope="row">所要時間</th><td>約25分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-automate.html">自動化する</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-connectors.html">コネクタ</a></td></tr><tr><th scope="row">作れるもの</th><td>書き込み前に確かめる「予行の依頼文」と、会話ごとの接続・権限の点検メモ</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「書き込みは、設定を信じる前に、予行で止める」です。権限の設定は、外から見えにくい仕組みです。予行なら、変更案を自分の目で読んでから、実行を決められます。</p><p>予定やメモを、Claudeに直接書き換えさせるのが少し怖い人向けです。公式のヘルプには、つなぐと、そのサービスのデータへのアクセスと、変更の許可を渡すことになると書かれています。</p><figure class="fig fig-compare"><figcaption>図: 公式で確かめられたことと、確認できなかったこと</figcaption><table><thead><tr><th scope="col">確かめられたこと</th><th scope="col">確認できなかったこと</th></tr></thead><tbody><tr><td>ツールごとの権限は「Always allow / Always ask / Blocked」から選ぶ</td><td>個人のアカウントで、ツールごとの権限を変えられるか</td></tr><tr><td>その設定ができるのは、TeamとEnterpriseのOwner</td><td>書き込みの前に、既定で確認が出るか</td></tr><tr><td>権限は絞るだけで、広げることはない</td><td>外から読んだ文章の中の命令への対処(ヘルプに記載なし)</td></tr><tr><td>会話ごとに、<a class="term" href="../glossary/#term-connector">コネクタ</a>をオン・オフできる</td><td></td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>書き込みを頼む前に、予行で変更案だけを出させます。</li><li>会話ごとのオン・オフと、接続そのものを区別して、点検します。</li><li>設定で決められる範囲と、決められない範囲を、先に分けておきます。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>つないだ、書き込みもできるサービス(予定表、メモなど)。</li><li>練習用の、消えてもよいデータ(練習用の予定、テスト用のメモなど)。</li><li>実際の仕事のデータは、最初は使いません。</li><li>組織のアカウントの人は、権限を決めるのが管理者(Owner)です。自分で変えられない項目は、管理者に確かめます。</li><li>画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 予行から本番まで</figcaption><ol class="flow"><li><strong>接続を確かめる</strong><span>今の会話でオンか</span></li><li><strong>予行で頼む</strong><span>変更案だけを出させる</span></li><li><strong>案を読む</strong><span>範囲と件数が合うか</span></li><li><strong>練習で実行する</strong><span>練習用のデータだけ</span></li><li><strong>結果を確かめる</strong><span>元の画面で見る</span></li></ol></figure><ol><li>公式のヘルプでは、チャット左下の「+」から、コネクタを会話ごとにオンにできます。今の会話でオンかを確かめます。</li><li>下の「予行の<a class="term" href="../glossary/#term-prompt">プロンプト</a>」を送ります。変更はさせません。</li><li>変更案を読みます。件数、対象、日付が、自分の意図と合っているかを見ます。</li><li>合っていたら、練習用のデータだけで実行を頼みます。</li><li>実行したあと、元のサービスの画面で、結果を自分の目で確かめます。Claudeの報告だけで終わりにしません。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><p>( )の中を書き換えます。</p><figure class="fig fig-prompt" id="first-prompt"><figcaption>予行: 変更案だけを出させる</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた1か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>(練習用の予定表)に、次の変更をしたいです。まだ、何も変更しないでください。
+やりたいこと: <mark class="ph">(来週の水曜の「テスト用」の予定を、木曜に移す)</mark>
+条件:
+・変更する前に、「対象」「変更前」「変更後」「件数」を表にする。
+・対象は、(「テスト用」という名前を含む予定)だけ。ほかは触らない。
+・削除はしない。削除が必要に見えたら、実行せずに、理由を書く。
+・分からないことは、推測せず「確認できませんでした」と書く。
+私が「実行して」と返すまで、変更しないでください。</code></pre></div><p class="prompt-open">コピーしたら、<a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai を開く(別のタブ)</a>で貼り付けます。</p></figure><figure class="fig fig-prompt"><figcaption>実行したあとの報告を出させる</figcaption><div class="prompt"><div class="prompt-bar"><span>そのまま貼って使えます</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>実行した変更を、「何を」「どこで」「何件」変えたか、表にしてください。変更しなかったことと、できなかったことも書いてください。</code></pre></div><p class="prompt-open">コピーしたら、<a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai を開く(別のタブ)</a>で貼り付けます。</p></figure></section><section id="s5"><h2>実際の出力例</h2><p>この記事を書いた環境では、書き込みのできるコネクタをつないでいませんでした。そのため、実際の出力は載せません。</p><p>自分で試すときは、次の点で確かめます。</p><ul><li>予行の表の件数が、元の画面で数えた件数と同じか。</li><li>「対象」に、頼んでいない予定が混ざっていないか。</li><li>予行の段階で、元の画面が変わっていないか。</li><li>実行後の報告が、元の画面の結果と合っているか。</li></ul></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 予定、メモ、表など、あとで元に戻しにくいものを書き換えさせるとき。</li><li><strong>向かない場面</strong>: 読むだけで足りる作業。書き込みの話をする前に、読むだけで足りるかを考えます。</li><li><strong>失敗例1: 予行の案を読まずに「実行して」と返す</strong>。件数と対象だけでも、必ず目で確かめます。</li><li><strong>失敗例2: 予行だから安全だと思う</strong>。予行は、依頼文でお願いしているだけです。元の画面で、予行の間に変更されていないかも見ます。</li><li><strong>失敗例3: 設定が守ってくれると思う</strong>。ツールごとの権限は、公式のヘルプでは、TeamとEnterpriseのOwnerの設定として説明されています。個人のアカウントで同じ設定があるかは、確認できませんでした。</li><li><strong>失敗例4: 共有の認証情報で動く自作コネクタ</strong>。ヘルプには、その認証情報が届く範囲まで届くと書かれています。信頼できる組織のものだけをつなぎます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ol><li>予行なのに、変更されていた → すぐ、元の画面で変更を確かめて、戻します。その会話のコネクタをオフにします。</li><li>権限の設定が見つからない → 個人のアカウントでは、見つからないことがあります。確認できなかったと考えて、予行と練習用のデータで守ります。</li><li>件数が合わない → 対象の条件を絞って、予行をやり直します。</li><li>もうその接続は要らない → ヘルプによると、サービスのページか三点メニューから「Disconnect」で切れます。切断しても、サービス側のアカウントは消えません。</li></ol><aside class="note"><figcaption>確認できなかったこと</figcaption><p>外部のサービスから読んだ文章に、Claudeへの命令のような文が混ざる問題(プロンプトインジェクション)は、今回読んだヘルプのページには書かれていませんでした。読み込んだ文章の中の指示では実行しない、と依頼文に書き、実行前に変更案を自分で読むことが、この記事の対策です。これは、公式の説明ではありません。</p></aside></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="automate" data-features="connectors" data-text="コネクタの権限を見直して、渡す範囲を絞る claudeにつないだコネクタを一覧にして、使っていないものを外し、読むだけで足りるものと、書き込みまで要るものを分けます。公式で確かめられた設定の範囲と、確認できなかった点まで整理します。 自動化する コネクタ"><a class="card-title" href="../tips/connector-permission-review.html">コネクタの権限を見直して、渡す範囲を絞る</a><p class="card-sum">Claudeにつないだコネクタを一覧にして、使っていないものを外し、読むだけで足りるものと、書き込みまで要るものを分けます。公式で確かめられた設定の範囲と、確認できなかった点まで整理します。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">自動化する</span><span class="chip chip-f">コネクタ</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" rel="noopener" target="_blank">Claude ヘルプセンター「Use connectors to extend Claude&#x27;s capabilities」(設定の場所、会話ごとのオン・オフ、ツールごとの権限「Always allow / Always ask / Blocked」と、設定できるのがTeam・EnterpriseのOwnerであること、権限は絞るだけで広げないこと、切断の手順、信頼できるものだけをつなぐ注意の確認。ページに日付の表示はなく、2026年12月19日に確認)</a></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/connector-write-permission-check.html" data-title="つないだアプリへの書き込みは、頼む前に「予行」で止める。権限の設定と分けて考える | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fconnector-write-permission-check.html&amp;text=%E3%81%A4%E3%81%AA%E3%81%84%E3%81%A0%E3%82%A2%E3%83%97%E3%83%AA%E3%81%B8%E3%81%AE%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E3%81%AF%E3%80%81%E9%A0%BC%E3%82%80%E5%89%8D%E3%81%AB%E3%80%8C%E4%BA%88%E8%A1%8C%E3%80%8D%E3%81%A7%E6%AD%A2%E3%82%81%E3%82%8B%E3%80%82%E6%A8%A9%E9%99%90%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%81%A8%E5%88%86%E3%81%91%E3%81%A6%E8%80%83%E3%81%88%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fconnector-write-permission-check.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fconnector-write-permission-check.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fconnector-write-permission-check.html&amp;title=%E3%81%A4%E3%81%AA%E3%81%84%E3%81%A0%E3%82%A2%E3%83%97%E3%83%AA%E3%81%B8%E3%81%AE%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E3%81%AF%E3%80%81%E9%A0%BC%E3%82%80%E5%89%8D%E3%81%AB%E3%80%8C%E4%BA%88%E8%A1%8C%E3%80%8D%E3%81%A7%E6%AD%A2%E3%82%81%E3%82%8B%E3%80%82%E6%A8%A9%E9%99%90%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%81%A8%E5%88%86%E3%81%91%E3%81%A6%E8%80%83%E3%81%88%E3%82%8B%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>

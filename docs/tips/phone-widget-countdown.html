@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function(){try{var m=location.search.match(/[?&]noga=([01])/),k="noga",id="G-MS9416YMMM";if(m){if(m[1]=="1")localStorage.setItem(k,"1");else localStorage.removeItem(k);var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 14px;background:#222;color:#fff;border-radius:8px;font:14px sans-serif;text-align:center";d.textContent=m[1]=="1"?"この端末のブラウザを、アクセス解析から除外しました":"この端末のブラウザの、アクセス解析の除外をやめました";document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};if(document.body)f();else addEventListener("DOMContentLoaded",f)}if(localStorage.getItem(k)=="1")window["ga-disable-"+id]=true}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-MS9416YMMM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MS9416YMMM');</script>
+<script>document.documentElement.className+=' js';</script>
+<title>残り日数のウィジェットは、作る前に「数え方」を決める。当日と過ぎた日の表示が分かれ目 | あんなことこんなことClaude</title>
+<meta name="description" content="ホーム画面に置く残り日数のウィジェットを頼む前に、数え方と表示の決まりを書き出します。作ったあとは、日付の表と見比べて確かめます。">
+<link rel="canonical" href="https://takahiroukai.github.io/anna-konna-claude/tips/phone-widget-countdown.html">
+<meta property="og:title" content="残り日数のウィジェットは、作る前に「数え方」を決める。当日と過ぎた日の表示が分かれ目 | あんなことこんなことClaude">
+<meta property="og:description" content="ホーム画面に置く残り日数のウィジェットを頼む前に、数え方と表示の決まりを書き出します。作ったあとは、日付の表と見比べて確かめます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://takahiroukai.github.io/anna-konna-claude/tips/phone-widget-countdown.html">
+<meta property="og:site_name" content="あんなことこんなことClaude">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://takahiroukai.github.io/anna-konna-claude/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あんなことこんなことClaude">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "残り日数のウィジェットは、作る前に「数え方」を決める。当日と過ぎた日の表示が分かれ目", "description": "ホーム画面に置く残り日数のウィジェットを頼む前に、数え方と表示の決まりを書き出します。作ったあとは、日付の表と見比べて確かめます。", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "ja", "mainEntityOfPage": "https://takahiroukai.github.io/anna-konna-claude/tips/phone-widget-countdown.html", "author": {"@type": "Person", "name": "運営者"}, "publisher": {"@type": "Organization", "name": "あんなことこんなことClaude"}}</script>
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../">あんなことこんなことClaude</a>
+    <p class="site-tag">Claudeでできることを、1つずつ試す</p>
+    <nav class="site-nav" aria-label="メニュー"><a href="../">ホーム</a><a href="../guides/">解説</a><a href="../news/">Claude最新情報</a><a href="../tags/">タグでさがす</a><a href="../glossary/">用語解説</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap doc">
+  <div class="doc-head">
+    <p class="crumb"><a href="../">ホーム</a></p>
+    <h1>残り日数のウィジェットは、作る前に「数え方」を決める。当日と過ぎた日の表示が分かれ目</h1>
+    <p class="summary">ホーム画面に置く残り日数のウィジェットを頼む前に、数え方と表示の決まりを書き出します。作ったあとは、日付の表と見比べて確かめます。</p>
+    <p class="stamp">2026-12-19 時点の情報</p>
+    <p class="jump-prompt"><a href="#first-prompt">そのまま使うプロンプトへ移動 ↓</a></p>
+    <table class="spec"><caption>仕様</caption><tbody><tr><th scope="row">難易度</th><td><a href="../tags/level-beginner.html"><span class="chip lv-beginner">初心者向け</span></a> Claudeを使い始めた人でも、画面の操作だけで試せる。</td></tr><tr><th scope="row">所要時間</th><td>約10分</td></tr><tr><th scope="row">目的</th><td><a href="../tags/purpose-build.html">作る</a></td></tr><tr><th scope="row">使う機能</th><td><a href="../tags/feature-artifacts.html">Artifacts</a></td></tr><tr><th scope="row">作れるもの</th><td>「あと何日」の数え方を決めた依頼文と、自分で確かめられる日付の表</td></tr></tbody></table>
+    <ul class="inpage" aria-label="このページの内容"><li><a href="#s1">ねらい</a></li><li><a href="#s2">準備するもの</a></li><li><a href="#s3">手順</a></li><li><a href="#s4">そのまま使えるプロンプト</a></li><li><a href="#s5">実際の出力例</a></li><li><a href="#s6">使いどころと失敗例</a></li><li><a href="#s7">うまくいかないとき</a></li></ul>
+  </div>
+  <p>結論は「作る前に、数え方を3つ決める」です。当日は何と出すか、過ぎたら何と出すか、「あと○日」に今日を含めるか。この3つが曖昧だと、1日ずれた表示になります。</p><p>試験や旅行までの日数を、ホーム画面で毎朝見たい人向けです。<a class="term" href="../glossary/#term-widget">ウィジェット</a>は、アプリを開かずに見られる、ホーム画面の小さな表示です。</p><figure class="fig fig-compare"><figcaption>図: 決めておく3つの数え方(例: 目標日が2027-03-01、今日が2026-12-19)</figcaption><table><thead><tr><th scope="col">決めること</th><th scope="col">例</th></tr></thead><tbody><tr><td>今日を数に含めるか</td><td>含めない。あと72日</td></tr><tr><td>当日の表示</td><td>「今日です」</td></tr><tr><td>過ぎた日の表示</td><td>「終了しました」</td></tr></tbody></table></figure><section id="s1"><h2>ねらい</h2><ul><li>ウィジェットを頼む前に、表示の決まりを自分の言葉で決めます。</li><li>作ったあとに、表示を日付の表と見比べて確かめます。</li><li>作成にも使用量がかかるので、頼み直しを減らします。</li></ul></section><section id="s2"><h2>準備するもの</h2><ul><li>公式の変更履歴によると、ウィジェットは、Pro・Max・Ultraのプランの<a class="term" href="../glossary/#term-beta">ベータ</a>(試験的な提供)です。</li><li>対応OSは、iPhone・iPadがiOS 26.4以降、Androidが12以降です。Claudeアプリで使います。</li><li>目標の日付と、その名前(試験、旅行など)。個人情報は入れません。</li><li>追加のしかたや、更新の間隔は、今回は読めた公式ページでは確認できませんでした。公式ヘルプで確かめてください。</li><li>画面の表示は変わることがあります。</li></ul></section><section id="s3" class="steps"><h2>手順</h2><figure class="fig fig-flow"><figcaption>図: 作る前に決めて、作ったあとに確かめる</figcaption><ol class="flow"><li><strong>日付を決める</strong><span>目標の名前と日付</span></li><li><strong>数え方を決める</strong><span>当日と過ぎた日の表示</span></li><li><strong>チャットで頼む</strong><span>下の依頼文を使う</span></li><li><strong>表と見比べる</strong><span>表の日数と画面が合うか</span></li></ol></figure><ol><li>目標の名前と日付を決めます。</li><li>下の<a class="term" href="../glossary/#term-prompt">プロンプト</a>で、数え方の決まりを入れて頼みます。公式の変更履歴では、チャットでClaudeに頼むと、ホーム画面のウィジェットを作れるとされています。</li><li>できあがったら、先に確かめた日付の表と見比べます。</li><li>ずれていたら、どの決まりがずれたかを伝えて、直してもらいます。</li></ol></section><section id="s4"><h2>そのまま使えるプロンプト</h2><p>( )の中を書き換えて送ります。</p><figure class="fig fig-prompt" id="first-prompt"><figcaption>数え方を決めて、ウィジェットを頼む</figcaption><div class="prompt"><div class="prompt-bar"><span>色のついた2か所を書き換えてから使います</span><button type="button" class="copy" data-copy>コピー</button></div><pre><code>ホーム画面に置くウィジェットを作ってください。
+目標: <mark class="ph">(資格試験)</mark>
+目標の日付: <mark class="ph">(2027-03-01)</mark>
+日付は日本時間で数えます。
+表示の決まり:
+・「あと○日」は、今日を数に含めない。今日が2026-12-19なら、2027-03-01まで「あと72日」。
+・目標の当日は「今日です」と出す。
+・目標の日を過ぎたら「終了しました」と出す。
+・文字は大きく、目標の名前と日数だけにする。
+作る前に、次の3日分の表示を表にして見せてください。
+・今日 / 目標の前日 / 目標の翌日
+表を見て、私が「作って」と返したら作ってください。</code></pre></div><p class="prompt-open">コピーしたら、<a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai を開く(別のタブ)</a>で貼り付けます。</p></figure></section><section id="s5"><h2>実際の出力例</h2><p>この記事を書いた環境では、スマホのアプリでウィジェットを作れませんでした。そのため、ウィジェットの画面は載せません。代わりに、決まりから計算した日付の表を載せます。日数は、プログラムで数え直して合っていました。</p><figure class="fig fig-output"><figcaption>日付の表(自分で確かめる用)</figcaption><div class="output"><div class="output-bar"><span>実際に出力された例(実行のたびに結果は変わります)</span></div><pre><code>今日(2026-12-19)  → あと72日
+前日(2027-02-28)  → あと1日
+当日(2027-03-01)  → 今日です
+翌日(2027-03-02)  → 終了しました</code></pre></div></figure><p>作ったウィジェットの表示は、この表と見比べます。</p></section><section id="s6"><h2>使いどころと失敗例</h2><ul><li><strong>向く場面</strong>: 試験、旅行、提出日など、日付が決まっているもの。</li><li><strong>向かない場面</strong>: 音や通知で知らせてほしいもの。今回確認した公式ページには、通知の説明がありませんでした。</li><li><strong>失敗例1: 当日が「あと0日」になる</strong>。当日の表示を決めずに頼むと起きます。決まりに書きます。</li><li><strong>失敗例2: 1日ずれる</strong>。今日を含めるかが曖昧なためです。例の日数を、依頼文に書きます。</li><li><strong>失敗例3: 頼み直しを重ねる</strong>。公式の変更履歴には、Claudeに頼むと使用量に数えられ、クレジットがオンならその分も使うと書かれています。先に表で確かめてから頼みます。</li></ul></section><section id="s7" class="trouble"><h2>うまくいかないとき</h2><ul><li>作成の画面が出ない → プランとアプリのバージョン、OSが、上の条件に合うかを確かめます。</li><li>日数がずれる → 表の日数と、画面の日数を見比べて、どの行がずれたかを伝えます。</li><li>表示が変わらない → 更新の間隔は、確認できませんでした。公式ヘルプを確かめます。</li><li>追加のしかたが分からない → 公式の変更履歴は、ヘルプセンターに詳しい説明があると案内しています。そちらを読みます。</li></ul></section>
+  
+  <section class="related"><h2>つぎに試すなら</h2><ul class="card-list"><li class="card" data-level="intermediate" data-purpose="build" data-features="artifacts" data-text="artifactで、毎日の記録つきの習慣トラッカーを作る artifactの保存機能を使って、閉じても記録が残る習慣トラッカーを作る方法です。個人用の保存と共有の保存の違い、記録が本当に残るかの確かめ方、共有する前に消すものまで整理します。 作る artifacts"><a class="card-title" href="../tips/habit-tracker-artifact.html">Artifactで、毎日の記録つきの習慣トラッカーを作る</a><p class="card-sum">Artifactの保存機能を使って、閉じても記録が残る習慣トラッカーを作る方法です。個人用の保存と共有の保存の違い、記録が本当に残るかの確かめ方、共有する前に消すものまで整理します。</p><p class="chips"><span class="chip lv-intermediate">中級者向け</span><span class="chip">約25分</span><span class="chip">作る</span><span class="chip chip-f">Artifacts</span></p></li></ul></section>
+  <aside class="sister" aria-labelledby="sister-h"><h2 id="sister-h">あわせて読みたい</h2><p>Claudeで作業を速くしたあとは、副業・個人事業で稼ぐ方法を整理した<a href="https://takahiroukai.github.io/kasegi-torisetsu/" rel="noopener">稼ぎのトリセツ</a>も、読み物として役に立つかもしれません。</p></aside>
+  
+  <section class="sources"><h2>調べた情報源</h2><ul class="source-list"><li><a href="https://claude.com/changelog/home-screen-widgets-from-claude" rel="noopener" target="_blank">Claude changelog「Ask Claude for a Home Screen widget」(2026年12月14日。ベータであること、対象プラン、対応OS、チャットで頼めること、使用量に数えられることの確認。2026年12月19日に確認)</a></li></ul></section>
+  <aside class="share" aria-labelledby="share-h" data-url="https://takahiroukai.github.io/anna-konna-claude/tips/phone-widget-countdown.html" data-title="残り日数のウィジェットは、作る前に「数え方」を決める。当日と過ぎた日の表示が分かれ目 | あんなことこんなことClaude"><h2 id="share-h">このページを共有する</h2><ul class="share-list"><li><a class="share-btn share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphone-widget-countdown.html&amp;text=%E6%AE%8B%E3%82%8A%E6%97%A5%E6%95%B0%E3%81%AE%E3%82%A6%E3%82%A3%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%81%AF%E3%80%81%E4%BD%9C%E3%82%8B%E5%89%8D%E3%81%AB%E3%80%8C%E6%95%B0%E3%81%88%E6%96%B9%E3%80%8D%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B%E3%80%82%E5%BD%93%E6%97%A5%E3%81%A8%E9%81%8E%E3%81%8E%E3%81%9F%E6%97%A5%E3%81%AE%E8%A1%A8%E7%A4%BA%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E7%9B%AE%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">X<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphone-widget-countdown.html" target="_blank" rel="noopener noreferrer">LINE<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphone-widget-countdown.html" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><a class="share-btn share-hb" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Ftakahiroukai.github.io%2Fanna-konna-claude%2Ftips%2Fphone-widget-countdown.html&amp;title=%E6%AE%8B%E3%82%8A%E6%97%A5%E6%95%B0%E3%81%AE%E3%82%A6%E3%82%A3%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%81%AF%E3%80%81%E4%BD%9C%E3%82%8B%E5%89%8D%E3%81%AB%E3%80%8C%E6%95%B0%E3%81%88%E6%96%B9%E3%80%8D%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B%E3%80%82%E5%BD%93%E6%97%A5%E3%81%A8%E9%81%8E%E3%81%8E%E3%81%9F%E6%97%A5%E3%81%AE%E8%A1%A8%E7%A4%BA%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E7%9B%AE%20%7C%20%E3%81%82%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8%E3%81%93%E3%82%93%E3%81%AA%E3%81%93%E3%81%A8Claude" target="_blank" rel="noopener noreferrer">はてなブックマーク<span class="sr-only">で共有(新しいタブで開きます)</span></a></li><li><button type="button" class="share-btn share-copy">リンクをコピー</button></li><li class="share-native" hidden><button type="button" class="share-btn">その他のアプリで共有</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></aside>
+  <p style="margin-top:2.5rem"><a href="../">ホームにもどる</a></p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>このサイトについて</strong> 個人が運営する非公式のサイトです。Anthropic社とは関係ありません。「Claude」はAnthropic社の商標です。</p>
+    <p><strong>ご利用にあたって</strong> 一般的な情報の整理であり、結果を保証するものではありません。機能、画面、料金、提供プランは変わることがあるため、各ページの出典(公式情報)と、お使いの画面で確認してください。AIの答えには誤りが含まれることがあります。大事な内容は、自分で確かめてから使ってください。</p>
+    <p><strong>広告について</strong> このサイトには、書籍紹介のアフィリエイトリンク(広告)が含まれます。リンク先で購入されると、運営者に報酬が入ることがあります。Amazonのアソシエイトとして、あんなことこんなことClaudeは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
