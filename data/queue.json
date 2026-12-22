@@ -1071,5 +1071,23 @@
     "features": [
       "claude-code"
     ]
+  },
+  {
+    "slug": "voice-dictate-reply-draft",
+    "title": "声で話して、返信メールの下書きを作る(Quick write)",
+    "level": "beginner",
+    "purpose": "write",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "3d-build-test-plan",
+    "title": "3D Buildsの強度の試算を、実物で確かめる計画にする",
+    "level": "intermediate",
+    "purpose": "build",
+    "features": [
+      "artifacts"
+    ]
   }
 ]
