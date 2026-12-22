@@ -11,7 +11,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 ROOT = Path(__file__).resolve().parent
 TIPS_DIR = ROOT / "content" / "tips"
@@ -485,6 +485,22 @@ def layout(title, desc, body, root, path, article=None, full_title=None):
         meta_extra = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
                       f'<meta property="article:published_time" content="{esc(article["published"])}">\n'
                       f'<meta property="article:modified_time" content="{esc(article["modified"])}">\n')
+    # 検索結果にページの位置を出すための構造化データ(画面の「ホーム / …」と同じ内容)
+    crumb_m = re.search(r'<p class="crumb">(.*?)</p>', body, re.S)
+    if crumb_m and path:
+        base = CONFIG["base_url"]
+        trail = []
+        for href, label in re.findall(r'<a href="([^"]*)">([^<]*)</a>', crumb_m.group(1)):
+            trail.append((label, urljoin(base + path, href)))
+        trail.append((title, canon))
+        bc = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+                                  for i, (n, u) in enumerate(trail)]}
+        meta_extra += '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    if not path:
+        site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": name, "url": CONFIG["base_url"],
+                   "inLanguage": "ja", "description": desc}
+        meta_extra += '<script type="application/ld+json">' + json.dumps(site_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
     disclosure = f'<p><strong>広告について</strong> {"".join(parts)}</p>' if parts else ""
     return f"""<!doctype html>
 <html lang="ja">
