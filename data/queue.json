@@ -1089,5 +1089,23 @@
     "features": [
       "artifacts"
     ]
+  },
+  {
+    "slug": "paste-or-not-sort-table",
+    "title": "チャットに書いてよい情報かを、中身を書かずに仕分ける",
+    "level": "beginner",
+    "purpose": "learn",
+    "features": [
+      "chat"
+    ]
+  },
+  {
+    "slug": "repeat-three-times-variance",
+    "title": "同じ依頼を3回出して、答えのぶれから確認点を見つける",
+    "level": "intermediate",
+    "purpose": "learn",
+    "features": [
+      "chat"
+    ]
   }
 ]
