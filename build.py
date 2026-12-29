@@ -465,8 +465,28 @@ def share_block(title, path):
     )
 
 
+def short_desc(desc, limit=110):
+    """検索結果で切れないよう、説明文を文の区切りで limit 字ほどにまとめる(長い文は読点で切る)。"""
+    desc = " ".join(desc.split())
+    if len(desc) <= limit + 10:
+        return desc
+    sents = [x + "。" for x in desc.split("。") if x]
+    out = ""
+    for x in sents:
+        if len(out) + len(x) > limit + 10:
+            break
+        out += x
+    if out:
+        return out
+    cut = desc[:limit]
+    k = cut.rfind("、")
+    return (cut[:k] if k >= 40 else cut) + "…"
+
+
 def layout(title, desc, body, root, path, article=None, full_title=None):
     name = CONFIG["name"]
+    full_desc = desc
+    desc = short_desc(desc)
     full = full_title or (name if title == name else f"{title} | {name}")
     canon = CONFIG["base_url"] + path
     parts = []
@@ -478,7 +498,7 @@ def layout(title, desc, body, root, path, article=None, full_title=None):
     og_type = "article" if article else "website"
     meta_extra = ""
     if article:
-        ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": full_desc,
               "datePublished": article["published"], "dateModified": article["modified"], "inLanguage": "ja",
               "mainEntityOfPage": canon, "author": {"@type": "Person", "name": "運営者"},
               "publisher": {"@type": "Organization", "name": name}}
