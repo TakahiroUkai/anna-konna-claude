@@ -1,7 +1,7 @@
 ---
 title: Claude Sonnet 4.5が、APIで2026年11月30日に終了。移行先は「claude-sonnet-5-5」と案内(2026年11月30日)
 date: 2026-11-30
-summary: 2026年11月30日のClaude Platformのリリースノートに、Claude Sonnet 4.5(APIでのモデルID「claude-sonnet-4-5-20250929」と「claude-sonnet-4-5」)の提供終了が載りました。終了後、Claude APIでこのモデルへの依頼はエラーになります。公式は「Claude Sonnet 5.5」への移行を案内しています。開発者向けの話で、Claudeのアプリ(claude.ai)への影響は、公式のページでは確認できませんでした。
+summary: 2026年11月30日のリリースノートに、Claude Sonnet 4.5のAPIでの提供終了が載りました。終了後、Claude APIでこのモデルへの依頼はエラーになります。公式は「Claude Sonnet 5.5」への移行を案内しています。開発者向けの話で、Claudeのアプリ(claude.ai)への影響は、公式のページでは確認できませんでした。
 features:
 added: 2026-12-03
 updated: 2026-12-03
